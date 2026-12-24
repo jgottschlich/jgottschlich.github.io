@@ -48,7 +48,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A4
       <a href="#cs329m" title="MP @ Stanford (CS 329M)">CS 329M</a>
       <a href="#papers">Papers</a>
       <a href="#patents">Patents</a>
-      <a href="#reading">Reading List</a>
+      <a href="#seminal-ai-research">Seminal AI Research</a>
       <a href="#guidance">Research Guidance</a>
     </nav>
   </div>
@@ -99,7 +99,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A4
     <div class="photo">JG<img src="photo.jpg" alt="Justin (Goju) Gottschlich" onerror="this.remove()"></div>
     <div>
       <h1 id="home-h">Justin “Goju” Gottschlich</h1>
-      <p class="roles">Adjunct lecturer at Stanford University · Founder of Goju Tech Talk · Chair of the steering committee for the ACM SIGPLAN Machine Programming Symposium (MAPS) · Former founder, CEO and chief scientist of Merly Inc. · Former principal AI scientist and founder of Machine Programming Research at Intel Labs</p>
+      <p class="roles">Adjunct lecturer at Stanford University · Founder of Goju Tech Talk · Chair of the steering committee for the ACM SIGPLAN Machine Programming Symposium (MAPS) · Former principal AI scientist and founder of Machine Programming Research at Intel Labs</p>
       <div class="links">
         <a href="#stomp">STOMP Research</a>
         <a href="#cs329m">CS 329M at Stanford</a>
@@ -120,7 +120,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A4
       <p class="lede">Coverage of the work in:</p>
       <div class="press" id="press"></div>
       <h2 style="margin-top:44px">Contact</h2>
-      <p class="lede">justin.gottschlich@merly.ai</p>
+      <p class="lede"><a href="mailto:goju@stanford.edu">goju@stanford.edu</a></p>
     </div>
   </div>
 </div>
@@ -412,16 +412,126 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A4
 </div>
 </section>
 
-<!-- READING LIST -->
-<section class="view" id="v-reading" aria-labelledby="reading-h">
-<div class="sec">
-  <div class="wrap cols">
-    <div>
-      <h2 id="reading-h">Reading list</h2>
-      <p class="lede">An abbreviated set of papers (and some videos) recommended to students who want to work with me. Most are about machine programming, but not all.</p>
-      <p class="note">Ordered by year, then alphabetically; the order does not indicate importance. Everything here is generally important. This list is under major construction.</p>
+<!-- SEMINAL AI RESEARCH -->
+<section class="view" id="v-seminal-ai-research" aria-labelledby="sr-h">
+<style>
+.sr-sec{scroll-margin-top:calc(var(--hh,64px) + 84px)}
+.sr-sec h2 .ct{font:600 16px/1 "Source Sans 3",system-ui,sans-serif;color:var(--sub);margin-left:10px;vertical-align:middle}
+.sr-def{font-size:18px;color:var(--sub);max-width:46em;margin-top:10px}
+.sr-call{border-left:4px solid var(--band);background:var(--card);border-radius:0 12px 12px 0;padding:14px 18px;margin-top:18px;max-width:50em}
+.sr-call b{color:var(--red)}
+.sr-list{list-style:none;margin-top:22px;display:grid;gap:10px}
+.sr-list li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;line-height:1.45}
+.sr-list .sr-n{font-family:"Source Serif 4",Georgia,serif;font-weight:700;color:var(--red);font-size:18px;line-height:1.35}
+.sr-list a{font-weight:600}
+.sr-meta{font-size:15px;color:var(--sub);margin-top:3px}
+.sr-meta b{color:var(--ink);font-weight:700}
+.sr-aw{display:inline-block;margin-left:8px;font-size:13px;font-weight:700;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:0 8px;line-height:1.5}
+.sr-start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:32px;align-items:start;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--band);border-radius:14px;padding:26px 28px}
+.sr-start .lab{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.sr-start h3{font-size:clamp(24px,2.6vw,32px);margin-top:6px}
+.sr-start .au{margin-top:10px;color:var(--sub);font-size:16px}
+.sr-start .why{margin-top:12px;max-width:42em}
+.sr-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sr-btns a,.sr-btns button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--band);font:700 15px/1 "Source Sans 3",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.sr-btns .pri{background:var(--band);color:#fff}.sr-btns .pri:hover{background:#6F1010;color:#fff}
+.sr-btns .sec2{background:transparent;color:var(--red)}.sr-btns .sec2:hover{background:var(--soft)}
+.sr-bib{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.sr-tools{position:sticky;top:var(--hh,64px);z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+.sr-tools .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-top:12px;padding-bottom:12px}
+.sr-tools input{flex:1 1 280px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:16px "Source Sans 3",system-ui,sans-serif}
+.sr-tools .cnt{font-size:15px;color:var(--sub)}
+.sr-empty{display:none;margin-top:18px;color:var(--sub)}
+@media (max-width:820px){.sr-tools{position:static}.sr-sec{scroll-margin-top:calc(var(--hh,64px) + 12px)}.sr-start{grid-template-columns:minmax(0,1fr);padding:22px 20px}.sr-list li{grid-template-columns:40px minmax(0,1fr);padding:12px 14px}}
+</style>
+<div class="band">
+  <div class="wrap" style="padding-top:52px;padding-bottom:52px">
+    <h2 id="sr-h" style="color:#fff">Seminal AI Research</h2>
+    <p style="font-size:19px;max-width:44em;margin-top:12px">A reading list for machine programming (MP): ten seminal AI papers, the Three Pillars of Machine Programming, and 100 of the most relevant MP papers from roughly the last decade, grouped by MP's pillars.</p>
+    <p style="margin-top:10px;max-width:46em">For Stanford CS 329M, STOMP Research, Goju Tech Talk viewers and the wider AI community.</p>
+    <div class="links" id="sr-jumps">
+      <a href="#seminal-ai-research" data-jump="sr-start">Start here</a>
+      <a href="#seminal-ai-research" data-jump="sr-seminal">Seminal AI</a>
+      <a href="#seminal-ai-research" data-jump="sr-intention">Intention</a>
+      <a href="#seminal-ai-research" data-jump="sr-invention">Invention</a>
+      <a href="#seminal-ai-research" data-jump="sr-adaptation">Adaptation</a>
+      <a href="#seminal-ai-research" data-jump="sr-data">Data and evaluation</a>
     </div>
-    <div id="reading-list"></div>
+  </div>
+</div>
+<div class="sr-tools">
+  <div class="wrap">
+    <label for="sr-q" class="cnt" style="font-weight:700;color:var(--ink)">Search the list</label>
+    <input id="sr-q" type="search" placeholder="Title, author, venue or year" autocomplete="off">
+    <span class="cnt" id="sr-cnt" aria-live="polite"></span>
+  </div>
+</div>
+<div class="sec sr-sec" id="sr-start">
+  <div class="wrap">
+    <article class="sr-start" data-sr="the three pillars of machine programming justin gottschlich, armando solar-lezama, nesime tatbul, michael carbin, martin rinard, regina barzilay, saman amarasinghe, joshua b. tenenbaum, tim mattson acm sigplan mapl 2018">
+      <div>
+        <div class="lab">Start here</div>
+        <h3>The Three Pillars of Machine Programming</h3>
+        <p class="au">Justin Gottschlich, Armando Solar-Lezama, Nesime Tatbul, Michael Carbin, Martin Rinard, Regina Barzilay, Saman Amarasinghe, Joshua B. Tenenbaum, Tim Mattson</p>
+        <p class="sr-meta" style="margin-top:6px"><b>ACM SIGPLAN MAPL 2018</b></p>
+        <p class="why">The position paper that frames machine programming as three pillars: <b>intention</b>, how people express what they want and how machines interpret it; <b>invention</b>, creating and refining algorithms and core building blocks with machine learning; and <b>adaptation</b>, evolving existing software autonomously. Every paper below fits one of these pillars. If you work in MP, please read it and cite it.</p>
+        <div class="sr-btns">
+          <a class="pri" href="https://arxiv.org/abs/1803.07244" target="_blank" rel="noopener">Read the paper</a>
+          <a class="sec2" href="https://doi.org/10.1145/3211346.3211355" target="_blank" rel="noopener">ACM Digital Library</a>
+          <button class="sec2" type="button" id="sr-copy">Copy BibTeX</button>
+        </div>
+      </div>
+      <div>
+        <p class="sr-meta" style="margin:0 0 8px">How to cite</p>
+        <pre class="sr-bib" id="sr-bib">@inproceedings{gottschlich2018three,
+  title     = {The Three Pillars of Machine Programming},
+  author    = {Gottschlich, Justin and Solar-Lezama, Armando and Tatbul, Nesime and Carbin, Michael and Rinard, Martin and Barzilay, Regina and Amarasinghe, Saman and Tenenbaum, Joshua B. and Mattson, Tim},
+  booktitle = {Proceedings of the 2nd ACM SIGPLAN International Workshop on Machine Learning and Programming Languages (MAPL)},
+  pages     = {69--80},
+  year      = {2018},
+  publisher = {ACM},
+  doi       = {10.1145/3211346.3211355}
+}</pre>
+      </div>
+    </article>
+  </div>
+</div>
+<div class="sec soft sr-sec" id="sr-seminal">
+  <div class="wrap">
+    <h2>Seminal AI papers <span class="ct">10</span></h2>
+    <p class="sr-def">Broad AI papers, not specific to code, that today's machine programming systems are built on.</p>
+    <ol class="sr-list" id="sr-l-seminal"></ol>
+    <p class="note">Also recommended: <a href="https://youtu.be/T3sxeTgT4qc" target="_blank" rel="noopener">From System 1 Deep Learning to System 2 Deep Learning</a>, Yoshua Bengio's NeurIPS 2019 keynote.</p>
+  </div>
+</div>
+<div class="sec sr-sec" id="sr-intention">
+  <div class="wrap">
+    <h2>Intention <span class="ct">1 – 20</span></h2>
+    <p class="sr-def">How people tell machines what they want, and how machines interpret it: natural language, examples and other ways of expressing intent, and how programmers work with code-generating tools.</p>
+    <ol class="sr-list" id="sr-l-intention"></ol>
+  </div>
+</div>
+<div class="sec soft sr-sec" id="sr-invention">
+  <div class="wrap">
+    <h2>Invention <span class="ct">21 – 40</span></h2>
+    <p class="sr-def">Using machine learning to create or refine algorithms, data structures and core software building blocks: program synthesis, learned systems and automated algorithm discovery.</p>
+    <ol class="sr-list" id="sr-l-invention"></ol>
+  </div>
+</div>
+<div class="sec sr-sec" id="sr-adaptation">
+  <div class="wrap">
+    <h2>Adaptation <span class="ct">41 – 80</span></h2>
+    <p class="sr-def">Evolving existing software autonomously: repairing, optimizing, translating, testing and changing large codebases without introducing errors.</p>
+    <p class="sr-call"><b>Why this section is the largest.</b> In my view, adaptation is the weakest area for today's coding agents. They do well on blank-slate code, but they struggle to change large existing codebases without introducing errors. That is likely to be the primary research area for many people and companies going forward.</p>
+    <ol class="sr-list" id="sr-l-adaptation"></ol>
+  </div>
+</div>
+<div class="sec soft sr-sec" id="sr-data">
+  <div class="wrap">
+    <h2>Data, representation and evaluation <span class="ct">81 – 100</span></h2>
+    <p class="sr-def">The foundation under all three pillars: how code is represented for learning, the models and datasets trained on it, and the benchmarks used to measure progress.</p>
+    <ol class="sr-list" id="sr-l-data"></ol>
+    <p class="sr-empty" id="sr-none">No papers match that search.</p>
   </div>
 </div>
 </section>
@@ -429,11 +539,21 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A4
 <!-- RESEARCH GUIDANCE -->
 <section class="view" id="v-guidance" aria-labelledby="guide-h">
 <style>
-.toc{list-style:none;counter-reset:g;display:grid;gap:10px;margin-top:20px}
-.toc li{counter-increment:g;display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-weight:600;line-height:1.35}
-.toc li::before{content:counter(g);color:var(--red);font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:20px;line-height:1.1}
-.mentors{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.mentors span{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:var(--card)}
+.ge-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px;align-items:start}
+.ge-toc{position:sticky;top:calc(var(--hh,64px) + 20px);max-height:calc(100vh - var(--hh,64px) - 40px);overflow:auto;padding-right:6px}
+.ge-toc h3{font-size:18px}
+.ge-toc ol{list-style:none;margin-top:12px;display:grid;gap:2px}
+.ge-toc a{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--sub);font-size:15px;line-height:1.35}
+.ge-toc a span{color:var(--red);font-weight:700}
+.ge-toc a:hover,.ge-toc a[aria-current=true]{background:var(--soft);color:var(--ink)}
+.ge-body{max-width:44em}
+.ge-body p{margin-top:16px;font-size:18px;line-height:1.7}
+.ge-body p:first-child{margin-top:0}
+.ge-body .ge-foot{font-size:15px;color:var(--sub)}
+.ge-h{scroll-margin-top:calc(var(--hh,64px) + 20px);margin-top:48px;padding-top:28px;border-top:1px solid var(--line);font-size:clamp(22px,2.4vw,28px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+.ge-h span{color:var(--red)}
+.ge-ul{margin:14px 0 0 1.2em;display:grid;gap:10px;font-size:18px;line-height:1.65}
+@media (max-width:900px){.ge-grid{grid-template-columns:minmax(0,1fr);gap:28px}.ge-toc{position:static;max-height:none;border:1px solid var(--line);border-radius:12px;padding:14px}.ge-body p,.ge-ul{font-size:17px}}
 </style>
 <div class="band">
   <div class="wrap" style="padding-top:56px;padding-bottom:56px">
@@ -442,21 +562,109 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A4
   </div>
 </div>
 <div class="sec">
-  <div class="wrap cols">
-    <div>
+  <div class="wrap ge-grid">
+    <nav class="ge-toc" aria-label="Essay sections">
       <h3>Sections</h3>
-      <ol class="toc" id="toc"></ol>
-      <p class="note"><a href="https://sites.google.com/view/gottschlich/research-guidance" target="_blank" rel="noopener">Read the full essay</a></p>
-    </div>
-    <div>
-      <h3>Recommended</h3>
-      <ul class="list">
-        <li><a href="https://youtu.be/Unzc731iCUY" target="_blank" rel="noopener">How To Speak</a>, a talk by Patrick Winston</li>
-        <li><a href="https://faculty.washington.edu/heagerty/Courses/b572/public/StrunkWhite.pdf" target="_blank" rel="noopener">The Elements of Style</a></li>
-      </ul>
-      <h3 style="margin-top:28px">With thanks to my mentors</h3>
-      <div class="mentors" id="mentors"></div>
-    </div>
+      <ol id="ge-toc"><li><a href="#guidance" data-jump="ge-1"><span>01</span>(Possibly) the most important skill: honest and objective introspection</a></li><li><a href="#guidance" data-jump="ge-2"><span>02</span>There is no substitute for “hard work” (if you don&#x27;t work hard, you won&#x27;t be great (strong claim))</a></li><li><a href="#guidance" data-jump="ge-3"><span>03</span>Prioritize, study, and practice communication</a></li><li><a href="#guidance" data-jump="ge-4"><span>04</span>Qualify your claims, especially when they are opinions (aka “stop conflating your opinions as facts”)</a></li><li><a href="#guidance" data-jump="ge-5"><span>05</span>Communicate precisely</a></li><li><a href="#guidance" data-jump="ge-6"><span>06</span>Carelessness: taking true statements and constructing false conclusions</a></li><li><a href="#guidance" data-jump="ge-7"><span>07</span>Avoid exaggeration and use unbiased, neutral language</a></li><li><a href="#guidance" data-jump="ge-8"><span>08</span>A note on the word “very”</a></li><li><a href="#guidance" data-jump="ge-9"><span>09</span>Questions – your path to enlightenment</a></li><li><a href="#guidance" data-jump="ge-10"><span>10</span>Graceful dialogue</a></li><li><a href="#guidance" data-jump="ge-11"><span>11</span>The three most powerful words you (probably) aren&#x27;t saying enough: “I don&#x27;t know”</a></li><li><a href="#guidance" data-jump="ge-12"><span>12</span>Many will fail</a></li></ol>
+    </nav>
+    <article class="ge-body">
+<p>The purpose of this section is to help students and young researchers understand some of the general rules I apply when conducting my research. This guide is by no means exhaustive. However, all of the world-class researchers I know practice or possess these attributes.*</p>
+<p>I thank my many mentors for teaching me the things included in this guide.</p>
+<p>An incomplete list of these people are: Ali-Reza Adl-Tabatabai, Dorothy Bell, Ras Bodik, Hans Boehm, Irina Calciu, Alvin Cheung, Dan Connors, David Dice, Pradeep Dubey, Henry Gabb, Paul Gottschlich, Moh Haghighat, Jim Held, Maurice Herlihy, Insup Lee, Tim Mattson, Abdullah Muzahid, Dave Patterson, Lori Peek, Paul Petersen, Alex Ratner, Koushik Sen, Nir Shavit, Jeremy Siek, Armando Solar-Lezama, Tatiana Shpeisman, Nesime Tatbul, Rich Uhlig, Manish Vachharajani, Youfeng Wu, Shane Zumpf, and many others to whom I apologize in advance for missing your name. :)</p>
+<p class="ge-foot">*As some of my colleagues and students have noted, this guide might be helpful in broader terms of becoming world-class in any particular domain.</p>
+<h3 class="ge-h" id="ge-1"><span>01</span>(Possibly) the most important skill: honest and objective introspection</h3>
+<p>In my opinion, the most important skill needed to conduct world-class research is introspection. Introspection, as defined by Google, is: "the examination or observation of one's own mental and emotional processes." In short, introspection is our ability to evaluate ourselves in an unbiased fashion. It's been my experience that most people -- researchers or not -- struggle with introspection. This makes sense to me. Honestly analyzing ourselves, with all of our shortcomings, is not easy. However, I argue that this process is necessary to become a world-class researcher. This is because when someone first embarks on conducting world-class research, he/she/they usually lack the skills to sufficiently produce world-class research. Thus, growth is usually necessary. But here's the tricky part. The growth that is usually necessary is generally only ever _fully_ understood by the person who is growing. In short, only the person that needs to develop has the precise insight into what aspects of him/her/they need to be addressed. As such, without introspection, a person may simply not understand which skills he or she lacks or how to improve upon them.</p>
+<p>Consider for a moment someone who isn't introspective. Let's call him Jack. Jack is an aspiring researcher, but he doesn't listen to feedback. Jack has submitted many research papers and all of them have been rejected. Yet because Jack isn't introspective, he ignores all the reviewer feedback. This puts Jack in a dangerous non-growth cycle. He submits a paper, the paper is rejected. He submits another paper, that paper is rejected. Because Jack is unwilling to consider feedback and honestly assess himself, he may never end up getting a paper published in a tier-1 venue.</p>
+<p>Now let's consider someone who is introspective. Let's call her Jill. When Jill receives a paper rejection she may still ignore some things (e.g., biased criticisms, factual inaccuracies, etc.). However, Jill has made a promise to herself: she will never ignore meaningful feedback. This is because Jill sees meaningful feedback as gifts -- gifts of growth. It's Jill's openness and acceptance of feedback that will likely lead her to become a world-class researcher. Each time she receives feedback, she grows. Before long, Jill's doing world-class research all on her own.</p>
+<p>Moreover, it's been my experience that people with extremely high levels of self-esteem can be introspective even when receiving destructive or poorly worded feedback. That is, they can somehow find ways to learn something from feedback that was never meant to be constructive. If you're capable of this, I'd argue that you have (probably) mastered the art of introspection.</p>
+<h3 class="ge-h" id="ge-2"><span>02</span>There is no substitute for “hard work” (if you don&#x27;t work hard, you won&#x27;t be great (strong claim))</h3>
+<p>All of the <i>outstanding</i> technologists, engineers, and researchers that I know have at least one thing in common: they all work hard. By "hard", I mean, they are not constrained into thinking that their work is controlled by some arbitrary schedule (e.g., 9am-5pm with an hour for lunch at noon). There is, literally, not a single successful researcher, founder, professor, engineer, etc., that I know who got to where he/she/they are without working <b><i>really</i></b> hard.</p>
+<p>It's my opinion that there's a misconception that to do brilliant research, one must be brilliant. In fact, I know many researchers who I believe have done brilliant research that openly say they are of only average intelligence. These people often tell me that they make up for their shortness in raw intellect by working hard, something they can directly control.</p>
+<p>There seems to be a causal link between work ethic and success. That is, it seems that the harder someone works, the more successful he or she becomes. There are, of course, limitations to this. It has been shown that working too much can hurt performance and may deteriorate one's mental and physical health. However, that discussion is outside the scope of this essay. :)</p>
+<p>I think the causal relationship between work and success is more pronounced in research. I believe this is the case because research often requires deep, methodical contemplation of complex ideas. I've found that such ideas cannot, generally, be appreciated or fully understood with only a casual or passing understanding. Therefore, work ethic can quickly become a principle factor in one's ability to perform, and understand, world-class research.</p>
+<p>While it's acceptable and even understandable for junior researchers to lack knowledge, it is unacceptable (in my opinion) for researchers, at any level, to lack the motivation to fill those holes in knowledge. If you fall into this category, you probably won't want to work with me. More likely than not, you will likely end up not liking me much. :)</p>
+<h3 class="ge-h" id="ge-3"><span>03</span>Prioritize, study, and practice communication</h3>
+<p>A common weakness I see in researchers and engineers is their inability to communicate effectively, both in written and spoken form. As the late MIT Professor, Patrick Winston, eloquently said, <i>"students shouldn't be allowed to go out into life without the ability to communicate."</i> I couldn't agree more. I recommend his talk on <i>"</i><a href="https://youtu.be/Unzc731iCUY" target="_blank" rel="noopener"><i>How To Speak</i></a><i>" </i>if you haven't seen it. I cannot overstate the importance of communication. I've personally seen individuals who seem to possess the qualities necessary to be wildly successful in many domains, fall short in all of them because they have lacked one skill: the ability to communicate.</p>
+<p>Like Professor Winston, I don't subscribe to the belief that one's ability to communicate is predetermined by natural talent. I believe communication is, largely, a learned skill. Like most skills, practice and knowledge tend to make us better. I will concede that some people seem to be naturally gifted orators and writers, such as my colleague <a href="http://timmattson.com/" target="_blank" rel="noopener">Tim Mattson</a>. Yet, in addition to Tim's natural gifts, he is well-versed in the art of communication. As Tim tells me, his oratory and literary skills are largely a byproduct of his study and practice. Tim has given over a hundred public talks; he's published over a hundred research papers; he's written five technical books. It's through training and practice, like Tim's, that I believe a person can learn to become an outstanding communicator. Few people may reach Tim's level, but they may still end up being good enough to give a <a href="https://youtu.be/JMBEmUMSo8M" target="_blank" rel="noopener">keynote address</a> or write a book.</p>
+<p>Lastly, if you haven't yet read it, I recommend <i>"</i><a href="https://faculty.washington.edu/heagerty/Courses/b572/public/StrunkWhite.pdf" target="_blank" rel="noopener"><i>The Elements of Style</i></a><i>"</i> by Strunk and White.</p>
+<h3 class="ge-h" id="ge-4"><span>04</span>Qualify your claims, especially when they are opinions (aka “stop conflating your opinions as facts”)</h3>
+<p>In my years conducting research and engineering software systems, I've found that many professionals have a tendency to communicate their opinions as facts. An example of an opinion being stated as a fact, might be:</p>
+<p>"The only way to build system X is through Y."</p>
+<p>While it's entirely possible the above claim may be true for a given context, there is a possibility it isn't. Likely what the person meant was that <i>"I believe the only way to build system X is through Y."</i> However, when opinions are stated as facts, they tend to invite criticisms, critiques, and skepticism not only about the claim, but also about the person making the claim. This can quickly devolve into the dismissal of the idea, or even worse, a loss of the person's credibility. On the bright side, I've found that much of this can be sidestepped by simply qualifying claims to make it clear that you are stating an opinion. A revision of the above to do this might be done in the following way:</p>
+<p>"While there may be many ways to build system X, it's my belief that using Y may be the most promising. This is because ..."</p>
+<p>One advantage of this type of communication is it tends to reduce the likelihood of heightened emotional disagreement. Moreover, it can create a more open, inclusive, and engaging environment. It's also been my experience that highly intelligent people tend to be more receptive to people and their ideas when they qualify their opinions as such. One possible reason for this is it tends to be representative of a person who has the capacity to think deeply and is open to ideas ideas other than his, her, their own.</p>
+<p>In my career, I've found that when I qualify my opinions, such that they are qualified as opinions, the support for my ideas tends to increase. It's been my experience that this has the byproduct of improving long-term intellectual credibility and critical thinking skills. There are may reasons for this; one is that it seems to demonstrate to others (and yourself) that you are a fair-minded and inclusive thinker. And that you understand the difference between a fact and an opinion.</p>
+<h3 class="ge-h" id="ge-5"><span>05</span>Communicate precisely</h3>
+<p>I believe precision in language is critical to effective communication. Broadly speaking, when we communicate with other human beings, we tend to share two types of information: <i>(i) facts</i> and <i>(ii) beliefs</i>. It's been my experience that many people struggle to properly establish when they are communicating one or the other, even though most people seem to understand the difference. It's my speculation that this is because properly articulating the difference can be non-trivial. I struggle with it and I'm the one writing this guide. :)</p>
+<p>It's been my experience that precise communicators, those who usually have years of experience training themselves in this area, not only know the difference between facts and beliefs, they tend to clarify when they are stating one versus the other. I argue that this can be especially important for the reasons explained below.</p>
+<p>A precise communicator might say:</p>
+<p><b>C1(a):</b> <i>"I believe that C++ is the best programming language."</i></p>
+<p><b>C2(a):</b> <i>"Neural networks can sometimes reduce error through backpropagation."</i></p>
+<p>Whereas, an imprecise communicator might say:</p>
+<p><b>C1(b):</b> <i>"C++ is the best programming language."</i></p>
+<p><b>C2(b):</b> <i>"Neural networks always reduce error through backpropagation."</i></p>
+<p>The change in the first claim (from C1(a) to C1(b)), removes the words "I believe." This changes C1 from being presented as a belief to being presented as a fact. However, C1 is not a fact; it's a belief. This change increases the imprecision in the language and can confuse both an audience and the speaker/writer making the claim, because a belief is being misrepresented as a fact. We should avoid making such mistakes to eliminate the confusion they can cause for others and ourselves.</p>
+<p>The change in the second claim (from C2(a) to C2(b)) changes the words "can sometimes" to "always." This introduces a problem in an arguably less obvious way than the prior example. Let's dissect it.</p>
+<p>It is generally true that if a reduction in error is possible, neural networks perhaps most commonly use backpropagation to reduce it. However there are at least two important caveats to this. First, there are other ways to reduce error in a neural network without using backpropagation, such as dropout. Second, a reduction in network error is not always possible. This is because the error may have already reached a global minima for the dataset it's trained against. It's for these reasons this claim is no longer a fact and introduction of the word "always" creates both technical ambiguity and technical imprecision.</p>
+<p>These differences may seem minor and pedantic. However, I personally believe such differences can be surprisingly important to not only communicate precisely to others, but also in helping us think more precisely<i> </i>with ourselves. My hypothesis is that the <i>more precisely we communicate</i>, the <i>more precisely we think</i>. If this hypothesis is true, I believe precise communication can have the byproduct to improve the quality of our research, help us be more critical and unbiased of research (including our own), and generally make us better scientific reasoners.</p>
+<h3 class="ge-h" id="ge-6"><span>06</span>Carelessness: taking true statements and constructing false conclusions</h3>
+<p>As a scientist, my beliefs may change as I acquire knowledge (i.e., as I learn new facts). These data may strengthen or weaken my previously held beliefs. I personally find that I tend to have more beliefs in my head at any given moment than facts to substantiate them. From a researcher's perspective, I think this is probably okay, and, perhaps, even natural. I suspect such ideas or intuitions may be the formation of new hypotheses -- so I encourage myself to do this. However, until I have demonstrable evidence to support my beliefs, I remind myself (and others around me) that these beliefs have not yet been substantiated. Moreover, even when some empirical observations have been made, it can be challenging to know when a conclusion from them is technically precise.</p>
+<p>Consider this example:</p>
+<p><b>S1.</b> <i>"According to a survey conducted by the Python Software Foundation and JetBrains in 2018, Python is the main programming language used by 84% of the developers they surveyed."</i> (assume this is a fact; by the way, it is)</p>
+<p><b>S2.</b> <i>"In conclusion, S1's survey demonstrates that Python is the most popular programming language amongst the developers who were surveyed."</i> (is this a logical conclusion?)</p>
+<p>Implicitly, it may seem like S2 can be derived from S1. In fact, it cannot. This is because the word <i>"popular"</i> is ambiguous. We have not precisely defined what popular means. Google says it means "liked or admired" -- so let's go with that. The survey, however, did not ask developers if they liked or admired Python. The survey asked if the developers used Python as their main programming language. Because of this, S2 is not empirically substantiated by S1. To say so is factually imprecise. If the word "<i>popular</i>" is replaced by "<i>used</i>" in S2, then the statement transitions from being an opinion to a fact.</p>
+<p><b>S2.</b> <i>"In conclusion, S1's survey demonstrates that Python is the most </i><b><i>popular</i></b><i> programming language amongst the developers who were surveyed."</i> (incorrect)</p>
+<p><b>S3.</b> <i>"In conclusion, S1's survey demonstrates that Python is the most </i><b><i>used</i></b><i> programming language amongst the developers who were surveyed."</i> (correct)</p>
+<h3 class="ge-h" id="ge-7"><span>07</span>Avoid exaggeration and use unbiased, neutral language</h3>
+<p>I've found one of the fastest ways to lose scientific credibility to is exaggerate your findings. It's my advice that you strive to avoid exaggeration in all forms of communication and replace it with unbiased, neutral language. According to my Google search, an exaggeration is <i>"a statement that represents something as better or worse than it really is."</i></p>
+<p>I've found that imprecision through exaggeration is common for junior researchers. However, I've seen even senior researchers fall victim to it. Here are some concrete examples of scientific exaggeration I've seen in published tier-1 research papers.</p>
+<p><b>S1: </b><i>"Our system is notably more efficient than the state-of-the-art."</i> (strangely, this is actually a belief, not a fact)</p>
+<ul class="ge-ul">
+<li>What's the difference between "more efficient" versus "notably more efficient"? The word "notably", which is ambiguous, is biased language and changes this potential fact to a belief.</li>
+<li>A more precise, unbiased, and neutral way to say this might be: <i>"For our experiments, we found that our system is more efficient than other state-of-the-art systems by upwards of 74%." </i>This is now a fact. Let the reader decide if that's notable or not.</li>
+</ul>
+<p><b>S2: </b><i>"Our system is highly novel."</i></p>
+<ul class="ge-ul">
+<li>First, something is novel or it isn't.</li>
+<li>Second, novelty doesn't have a height.</li>
+</ul>
+<p><b>S3: </b><i>"This is the first system of its kind."</i></p>
+<ul class="ge-ul">
+<li>This might be the case, but better to be careful and say, <i>"To our knowledge, this is the first system of its kind." </i>This is because there's a lot that's happened in the world. It's unlikely that we know everything that's ever been done.</li>
+</ul>
+<p>To improve the scientific precision of our work, I believe we should try to replace exaggeration with precision, usually in the form of unbiased and neutral quantified substantiation (e.g., from "notably more efficient" to "74% more efficient"). This allows an audience to assign their own value.</p>
+<p>If you commonly use the following words in your communication, you may want to work on reducing your exaggeration:</p>
+<ul class="ge-ul">
+<li>very, notably, significantly, much, highly, importantly</li>
+</ul>
+<p>I strive for communication that contains no exaggeration. It's been my personal experience that such writing can often <i>(i)</i> present our work in a less biased fashion, <i>(ii)</i> help us more clearly understand the technical strengths and weaknesses of our research, and<i> (iii) </i>help establish credibility amongst other world-class researchers, who likely respect unbiased presentation of research.</p>
+<h3 class="ge-h" id="ge-8"><span>08</span>A note on the word “very”</h3>
+<p>I believe that for scientific communication the word "very" <i>should never appear</i> (yep, this is a strong claim). :) The word "very" adds nothing quantitative to a statement because it is ambiguous. It takes up unnecessary space or time in our papers and talks. And its use is usually a sign of weak communication through imprecision. My suggestion is that before you submit your next paper for review, remove all occurrences of the word "very". More likely than not, your paper just got better. If even one "very" was eliminated, your paper is now technically more precise.</p>
+<h3 class="ge-h" id="ge-9"><span>09</span>Questions – your path to enlightenment</h3>
+<p>Prior to research, most traditional students have been exposed to one general kind of learning: classroom-based learning. In these environments, someone is teaching you directly. Moreover, they aren't teaching you these things because you've asked them to. More often than not, they are teaching you the things <i>they</i> believe are important. In this context, you have no control over the knowledge you are acquiring. Yet, when one begins the journey into research, such settings often vanish.</p>
+<p>Students generally no longer have the luxury of a professor lecturing them for hours upon hours, spoon-feeding them information. Instead, when doing research students must often find new ways to acquire knowledge. I've been told by prior students that this can often be challenging and stressful. As I've been told, this is because there are different ways to learn and different things to learn. How can someone, who is new to research, know what he or she should be learning? Moreover, what is the most effective way to learn such things?</p>
+<p>A key piece of advice I have for students in this regard is simple: <b>ask questions.</b></p>
+<p>Although simple, I've found that many of the problems students encounter when first doing research can be solved if they simply ask more questions. I can't know for sure why this has been problematic for some students. If I were to speculate, I think that it may be that the prior classroom settings didn't require students to ask questions to gain information, so this is new. I also think students may fear they are "asking a dumb question." My argument to that is the tired and overused, but true, claim: "there are no stupid questions." Any person that makes fun of you for asking a question because they think it's obvious or something you should already know is a person you probably wouldn't want teaching you things anyway. :)</p>
+<p>I do my best to always treat every question I get from students with the utmost care.</p>
+<h3 class="ge-h" id="ge-10"><span>10</span>Graceful dialogue</h3>
+<p>I believe discussions (or dialogues) are the cornerstone to advancement. However, I don't believe all types of discussions are equal. In particular, there are ways to interact that I define as "graceful dialogue" versus "ungraceful dialogue." In general, I believe we should be in environments where dialogues (i.e., discussions) are encouraged, but I believe those dialogues should always be done gracefully. Here are some examples:</p>
+<ul class="ge-ul">
+<li>Ungraceful: <i>"I disagree with you. You should be doing XXX."</i></li>
+<li>Graceful: <i>"I can see value to this approach, but I think I see some potential weaknesses. Have you considered XXX?"</i></li>
+<li>Ungraceful: <i>"I need you to tell me when this is due."</i></li>
+<li>Graceful: <i>"Can you tell me when you'd like this done?"</i></li>
+</ul>
+<p>It's been my experience that graceful dialogue is something that is respectful and will generally gain you favor amongst people in general (even those not directly participating in the discussion). Moreover, I believe that it tends to establish a more collaborative, communal research environment. Such environments, I believe, are often catalysts for innovation.</p>
+<h3 class="ge-h" id="ge-11"><span>11</span>The three most powerful words you (probably) aren&#x27;t saying enough: “I don&#x27;t know”</h3>
+<p>Part of my job as a researcher is to serve on program committees. I always find it humorous when I see some of the world's foremost experts in a given technical domain (e.g., one of my mentors, <a href="https://cs.brown.edu/~mph/" target="_blank" rel="noopener">Maurice Herlihy</a>, who invented transactional memory), rate themselves as "intermediate" when reviewing papers in that domain. I find it equally amusing when I see graduate students or recent PhDs who have perhaps 1-2 peer-reviewed publications claim themselves as an "expert" in nearly every paper they review.</p>
+<p>The point of this section is two-fold. First, in general, don't call yourself an expert -- let others do that. Second, it's okay if you aren't an expert and the big secret toward becoming an expert is by using these three powerful words: <i>"I don't know."</i> Yet, I've seen many students seem to be unwilling to say <i>"I don't know"</i>, which in turn can cause a number of short-term problems and more general long-term problems like inhibiting their ability to grow as a scholar and as a critical thinker.</p>
+<p>I won't speculate on why I've seen so many students do this, but I will point out that of all the brilliant people I know, none of them will judge you (especially a student) for admitting you don't know something. Moreover, a common pattern I see amongst most of the world-class researchers I know is that they are often the first ones to admit when they don't know or understanding something. They are confident enough to know that their transparency about lacking knowledge doesn't make them less wise, it makes them more wise. At least one reason for this is that now they have the chance to learn something new. Wise.</p>
+<h3 class="ge-h" id="ge-12"><span>12</span>Many will fail</h3>
+<p>Successfully doing world-class research, which is likely required to graduate from any tier-1 PhD program, is uncommon. The data tells us that 1 in every 500 people has a PhD. That means only 0.2% of the global population has a PhD. Moreover, the attrition rates for some PhD programs are upwards of 50%. Just because you've been admitted to a PhD program doesn't mean you will successfully complete your PhD. But why? What makes doing a PhD or world-class research, in general, so challenging?</p>
+<p>In my opinion, a core challenge that separates world-class research from other types of work is that world-class research requires both technical precision and technical creativity. A PhD is the only degree I'm aware of that upon completion has (usually) demonstrable evidence that the individual possesses <i>the ability to make novel scientific contributions</i>. I believe this is an important distinction from other doctorates, where memorization of information tends to be all that is required. I mean no disrespect to professional doctors (i.e., MDs, JDs, PharmD, etc.) but memorization is, in my opinion, a simpler task than the formation of novel ideas that, through empirical analysis, advance science.</p>
+<p>For many people, the PhD process is likely to be the first time in their life where they are simultaneously expected to <i>(i)</i> learn in an independent fashion and <i>(ii)</i> invent new scientific contributions. Taking an important step back, the PhD process itself, is a swift departure from all other prior forms of learning, where a simple regurgitation of information is generally sufficient.</p>
+<p>The data tells us that most people will never even gain entry into a PhD program much less succeed once they've been accepted. It's my hope that through the above guidelines that if you are on a quest to do your PhD, this helps you in some capacity.</p>
+    </article>
   </div>
 </div>
 </section>
@@ -482,7 +690,6 @@ const ext = (label, url) => `<a href="${esc(url)}" target="_blank" rel="noopener
 
 /* ---------- Home ---------- */
 const highlights = [
-  ["Start-up", "Merly, the machine programming AI start-up", null],
   ["YouTube", "Goju Tech Talk (GTT) channel", "https://youtube.com/@gojutechtalk"],
   ["Keynote", "LADSIOS, co-located with VLDB '21: “Machine Programming and the Future of Software Development”", "https://www.youtube.com/watch?v=ZIoHdPhvGGs"],
   ["Demo", "New demo of AutoPerf, a production-quality MP system", "https://drive.google.com/file/d/1Q1ajf2_VvQl8sH4hLHq0dxeVLP6dkqWN/view?usp=sharing"],
@@ -803,48 +1010,56 @@ const renderPatents = () => {
   $("patent-n").textContent = rows.length === patents.length ? `${patents.length} patents listed` : `${rows.length} of ${patents.length}`;
 };
 
-/* ---------- Reading list ---------- */
-const reading = [
-  [2019, "Aroma: code recommendation via structural code search", "OOPSLA '19 · Distinguished Paper"],
-  [2019, "From System 1 Deep Learning to System 2 Deep Learning", "NeurIPS '19 · Keynote address"],
-  [2019, "Learning Fitness Functions for Genetic Algorithms", "arXiv '19"],
-  [2019, "Learning to Optimize Halide with Tree Search and Random Programs", "SIGGRAPH '19"],
-  [2019, "Neo: A Learned Query Optimizer", "VLDB '19"],
-  [2019, "A Zero-Positive Learning Approach for Diagnosing Software Performance Regressions", "NeurIPS '19"],
-  [2018, "The Case for Learned Index Structures", "SIGMOD '18"],
-  [2018, "Precision and Recall for Time Series", "NeurIPS '18 · Spotlight"],
-  [2018, "The Three Pillars of Machine Programming", "MAPL '18"],
-  [2017, "DeepCoder: Learning to Write Programs", "ICLR '17"],
-  [2017, "Making Neural Programming Architectures Generalize via Recursion", "ICLR '17"],
-  [2016, "Automatically Scheduling Halide Image Processing Pipelines", "SIGGRAPH '18"]
-];
-$("reading-list").innerHTML = [2019, 2018, 2017, 2016].map(y => `<p class="yr" style="margin-top:${y === 2019 ? 0 : 28}px">${y}</p><ul class="reads">` +
-  reading.filter(r => r[0] === y).map(([, t, v]) => `<li>${esc(t)}<br><span style="font-size:15px;color:var(--sub)">${esc(v)}</span></li>`).join("") + `</ul>`).join("");
+/* ---------- Seminal AI Research ---------- */
+const research = {"seminal": [["Deep Residual Learning for Image Recognition","Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun","CVPR",2016,"https://arxiv.org/abs/1512.03385",""],["Attention Is All You Need","Ashish Vaswani, Noam Shazeer, Niki Parmar, et al.","NeurIPS",2017,"https://arxiv.org/abs/1706.03762",""],["Mastering the Game of Go without Human Knowledge","David Silver, Julian Schrittwieser, Karen Simonyan, et al.","Nature",2017,"https://doi.org/10.1038/nature24270",""],["BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding","Jacob Devlin, Ming-Wei Chang, Kenton Lee, Kristina Toutanova","NAACL",2019,"https://arxiv.org/abs/1810.04805",""],["Language Models are Few-Shot Learners","Tom B. Brown, Benjamin Mann, Nick Ryder, et al.","NeurIPS",2020,"https://arxiv.org/abs/2005.14165",""],["Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks","Patrick Lewis, Ethan Perez, Aleksandra Piktus, et al.","NeurIPS",2020,"https://arxiv.org/abs/2005.11401",""],["Scaling Laws for Neural Language Models","Jared Kaplan, Sam McCandlish, Tom Henighan, et al.","arXiv",2020,"https://arxiv.org/abs/2001.08361",""],["Chain-of-Thought Prompting Elicits Reasoning in Large Language Models","Jason Wei, Xuezhi Wang, Dale Schuurmans, et al.","NeurIPS",2022,"https://arxiv.org/abs/2201.11903",""],["Training Language Models to Follow Instructions with Human Feedback","Long Ouyang, Jeffrey Wu, Xu Jiang, et al.","NeurIPS",2022,"https://arxiv.org/abs/2203.02155",""],["DeepSeek-R1 Incentivizes Reasoning in LLMs through Reinforcement Learning","Daya Guo, Dejian Yang, Haowei Zhang, et al.","Nature",2025,"https://doi.org/10.1038/s41586-025-09422-z",""]],"intention": [["A Syntactic Neural Model for General-Purpose Code Generation","Pengcheng Yin, Graham Neubig","ACL",2017,"https://arxiv.org/abs/1704.01696",""],["DeepCoder: Learning to Write Programs","Matej Balog, Alexander L. Gaunt, Marc Brockschmidt, et al.","ICLR",2017,"https://arxiv.org/abs/1611.01989",""],["Neuro-Symbolic Program Synthesis","Emilio Parisotto, Abdelrahman Mohamed, Rishabh Singh, et al.","ICLR",2017,"https://arxiv.org/abs/1611.01855",""],["Program Synthesis","Sumit Gulwani, Oleksandr Polozov, Rishabh Singh","Foundations and Trends in Programming Languages",2017,"https://doi.org/10.1561/2500000010",""],["RobustFill: Neural Program Learning under Noisy I/O","Jacob Devlin, Jonathan Uesato, Surya Bhupatiraju, et al.","ICML",2017,"https://arxiv.org/abs/1703.07469",""],["Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task","Tao Yu, Rui Zhang, Kai Yang, et al.","EMNLP",2018,"https://arxiv.org/abs/1809.08887",""],["Evaluating Large Language Models Trained on Code","Mark Chen, Jerry Tworek, Heewoo Jun, et al.","arXiv",2021,"https://arxiv.org/abs/2107.03374",""],["Program Synthesis with Large Language Models","Jacob Austin, Augustus Odena, Maxwell Nye, et al.","arXiv",2021,"https://arxiv.org/abs/2108.07732",""],["Toward Code Generation: A Survey and Lessons from Semantic Parsing","Celine Lee, Justin Gottschlich, Dan Roth","arXiv",2021,"https://arxiv.org/abs/2105.03317",""],["Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions","Hammond Pearce, Baleegh Ahmad, Benjamin Tan, et al.","IEEE S&P",2022,"https://arxiv.org/abs/2108.09293",""],["Competition-Level Code Generation with AlphaCode","Yujia Li, David Choi, Junyoung Chung, et al.","Science",2022,"https://arxiv.org/abs/2203.07814",""],["Expectation vs. Experience: Evaluating the Usability of Code Generation Tools Powered by Large Language Models","Priyan Vaithilingam, Tianyi Zhang, Elena L. Glassman","CHI Extended Abstracts",2022,"https://doi.org/10.1145/3491101.3519665",""],["Synchromesh: Reliable Code Generation from Pre-trained Language Models","Gabriel Poesia, Oleksandr Polozov, Vu Le, et al.","ICLR",2022,"https://arxiv.org/abs/2201.11227",""],["CodeT: Code Generation with Generated Tests","Bei Chen, Fengji Zhang, Anh Nguyen, et al.","ICLR",2023,"https://arxiv.org/abs/2207.10397",""],["Do Users Write More Insecure Code with AI Assistants?","Neil Perry, Megha Srivastava, Deepak Kumar, Dan Boneh","ACM CCS",2023,"https://arxiv.org/abs/2211.03622",""],["Grounded Copilot: How Programmers Interact with Code-Generating Models","Shraddha Barke, Michael B. James, Nadia Polikarpova","OOPSLA",2023,"https://arxiv.org/abs/2206.15000",""],["Natural Language to Code Generation in Interactive Data Science Notebooks","Pengcheng Yin, Wen-Ding Li, Kefan Xiao, et al.","ACL",2023,"https://arxiv.org/abs/2212.09248",""],["Exploring the Design Space of Cognitive Engagement Techniques with AI-Generated Code for Enhanced Learning","Majeed Kazemitabaar, Oliver Huang, Sangho Suh, et al.","ACM IUI",2025,"https://arxiv.org/abs/2410.08922",""],["The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers","Hao-Ping Lee, Advait Sarkar, Lev Tankelevitch, et al.","CHI",2025,"https://doi.org/10.1145/3706598.3713778",""],["Dear Researchers: Is AI All You've Got?","Austin Z. Henley","Journal of Systems and Software",2026,"https://doi.org/10.1016/j.jss.2026.112823",""]],"invention": [["Automatically Scheduling Halide Image Processing Pipelines","Ravi Teja Mullapudi, Andrew Adams, Dillon Sharlet, et al.","SIGGRAPH (ACM TOG)",2016,"http://graphics.cs.cmu.edu/projects/halidesched/",""],["Learning to Superoptimize Programs","Rudy Bunel, Alban Desmaison, M. Pawan Kumar, et al.","ICLR",2017,"https://arxiv.org/abs/1611.01787",""],["Making Neural Programming Architectures Generalize via Recursion","Jonathon Cai, Richard Shin, Dawn Song","ICLR",2017,"https://arxiv.org/abs/1704.06611",""],["The Case for Learned Index Structures","Tim Kraska, Alex Beutel, Ed H. Chi, et al.","SIGMOD",2018,"https://arxiv.org/abs/1712.01208",""],["TVM: An Automated End-to-End Optimizing Compiler for Deep Learning","Tianqi Chen, Thierry Moreau, Ziheng Jiang, et al.","OSDI",2018,"https://arxiv.org/abs/1802.04799",""],["Ithemal: Accurate, Portable and Fast Basic Block Throughput Estimation using Deep Neural Networks","Charith Mendis, Alex Renda, Saman Amarasinghe, Michael Carbin","ICML",2019,"https://arxiv.org/abs/1808.07412",""],["Learning to Optimize Halide with Tree Search and Random Programs","Andrew Adams, Karima Ma, Luke Anderson, et al.","SIGGRAPH (ACM TOG)",2019,"https://halide-lang.org/papers/autoscheduler2019.html",""],["Neo: A Learned Query Optimizer","Ryan Marcus, Parimarjan Negi, Hongzi Mao, et al.","VLDB",2019,"https://arxiv.org/abs/1904.03711",""],["Ansor: Generating High-Performance Tensor Programs for Deep Learning","Lianmin Zheng, Chengfan Jia, Minmin Sun, et al.","OSDI",2020,"https://arxiv.org/abs/2006.06762",""],["Learning to Represent Programs with Property Signatures","Augustus Odena, Charles Sutton","ICLR",2020,"https://arxiv.org/abs/2002.09030",""],["AI Programmer: Autonomously Creating Software Programs Using Genetic Algorithms","Kory Becker, Justin Gottschlich","GECCO Companion",2021,"https://arxiv.org/abs/1709.05703",""],["Bao: Making Learned Query Optimization Practical","Ryan Marcus, Parimarjan Negi, Hongzi Mao, et al.","SIGMOD",2021,"https://arxiv.org/abs/2004.03814",""],["DreamCoder: Bootstrapping Inductive Program Synthesis with Wake-Sleep Library Learning","Kevin Ellis, Catherine Wong, Maxwell Nye, et al.","PLDI",2021,"https://doi.org/10.1145/3453483.3454080",""],["Learning Fitness Functions for Machine Programming","Shantanu Mandal, Todd A. Anderson, Javier S. Turek, et al.","MLSys",2021,"https://arxiv.org/abs/1908.08783",""],["Discovering Faster Matrix Multiplication Algorithms with Reinforcement Learning","Alhussein Fawzi, Matej Balog, Aja Huang, et al.","Nature",2022,"https://doi.org/10.1038/s41586-022-05172-4",""],["Faster Sorting Algorithms Discovered Using Deep Reinforcement Learning","Daniel J. Mankowitz, Andrea Michi, Anton Zhernov, et al.","Nature",2023,"https://doi.org/10.1038/s41586-023-06004-9",""],["Mathematical Discoveries from Program Search with Large Language Models","Bernardino Romera-Paredes, Mohammadamin Barekatain, Alexander Novikov, et al.","Nature",2024,"https://doi.org/10.1038/s41586-023-06924-6",""],["AlphaEvolve: A Coding Agent for Scientific and Algorithmic Discovery","Alexander Novikov, Ngân Vũ, Marvin Eisenberger, et al.","arXiv",2025,"https://arxiv.org/abs/2506.13131",""],["Learned Offline Query Planning via Bayesian Optimization","Jeffrey Tao, Natalie Maus, Haydn Jones, et al.","SIGMOD",2025,"https://arxiv.org/abs/2502.05256",""],["Piece of CAKE: Adaptive Execution Engines via Microsecond-Scale Learning","Zijie Zhao, Ryan Marcus","VLDB",2026,"https://arxiv.org/abs/2602.04181",""]],"adaptation": [["Verified Lifting of Stencil Computations","Shoaib Kamil, Alvin Cheung, Shachar Itzhaky, Armando Solar-Lezama","PLDI",2016,"https://doi.org/10.1145/2908080.2908117",""],["DeepFix: Fixing Common C Language Errors by Deep Learning","Rahul Gupta, Soham Pal, Aditya Kanade, Shirish Shevade","AAAI",2017,"https://doi.org/10.1609/aaai.v31i1.10742",""],["DeepBugs: A Learning Approach to Name-Based Bug Detection","Michael Pradel, Koushik Sen","OOPSLA",2018,"https://arxiv.org/abs/1805.11683",""],["A Zero-Positive Learning Approach for Diagnosing Software Performance Regressions","Mejbah Alam, Justin Gottschlich, Nesime Tatbul, et al.","NeurIPS",2019,"https://arxiv.org/abs/1709.07536",""],["Automated Program Repair","Claire Le Goues, Michael Pradel, Abhik Roychoudhury","Communications of the ACM",2019,"https://doi.org/10.1145/3318162",""],["Getafix: Learning to Fix Bugs Automatically","Johannes Bader, Andrew Scott, Michael Pradel, Satish Chandra","OOPSLA",2019,"https://arxiv.org/abs/1902.06111",""],["Learning to Represent Edits","Pengcheng Yin, Graham Neubig, Miltiadis Allamanis, et al.","ICLR",2019,"https://arxiv.org/abs/1810.13337",""],["Neural Program Repair by Jointly Learning to Localize and Repair","Marko Vasic, Aditya Kanade, Petros Maniatis, et al.","ICLR",2019,"https://arxiv.org/abs/1904.01720",""],["SapFix: Automated End-to-End Repair at Scale","Alexandru Marginean, Johannes Bader, Satish Chandra, et al.","ICSE-SEIP",2019,"https://doi.org/10.1109/ICSE-SEIP.2019.00039",""],["Unsupervised Translation of Programming Languages","Marie-Anne Lachaux, Baptiste Rozière, Lowik Chanussot, Guillaume Lample","NeurIPS",2020,"https://arxiv.org/abs/2006.03511",""],["Break-It-Fix-It: Unsupervised Learning for Program Repair","Michihiro Yasunaga, Percy Liang","ICML",2021,"https://arxiv.org/abs/2106.06600",""],["ControlFlag: A Self-Supervised Idiosyncratic Pattern Detection System for Software Control Structures","Niranjan Hasabnis, Justin Gottschlich","ACM SIGPLAN MAPS",2021,"https://arxiv.org/abs/2011.03616",""],["Automating Code Review Activities by Large-Scale Pre-training (CodeReviewer)","Zhiyu Li, Shuai Lu, Daya Guo, et al.","ESEC/FSE",2022,"https://arxiv.org/abs/2203.09095",""],["CompilerGym: Robust, Performant Compiler Optimization Environments for AI Research","Chris Cummins, Bram Wasti, Jiadong Guo, et al.","CGO",2022,"https://arxiv.org/abs/2109.08267",""],["Automated Program Repair in the Era of Large Pre-trained Language Models","Chunqiu Steven Xia, Yuxiang Wei, Lingming Zhang","ICSE",2023,"https://arxiv.org/abs/2210.14179",""],["CodaMosa: Escaping Coverage Plateaus in Test Generation with Pre-trained Large Language Models","Caroline Lemieux, Jeevana Priya Inala, Shuvendu K. Lahiri, Siddhartha Sen","ICSE",2023,"https://doi.org/10.1109/ICSE48619.2023.00085",""],["ReAct: Synergizing Reasoning and Acting in Language Models","Shunyu Yao, Jeffrey Zhao, Dian Yu, et al.","ICLR",2023,"https://arxiv.org/abs/2210.03629",""],["RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation","Fengji Zhang, Bei Chen, Yue Zhang, et al.","EMNLP",2023,"https://arxiv.org/abs/2303.12570",""],["Repository-Level Prompt Generation for Large Language Models of Code","Disha Shrivastava, Hugo Larochelle, Daniel Tarlow","ICML",2023,"https://arxiv.org/abs/2206.12839",""],["AutoCodeRover: Autonomous Program Improvement","Yuntong Zhang, Haifeng Ruan, Zhiyu Fan, Abhik Roychoudhury","ISSTA",2024,"https://arxiv.org/abs/2404.05427",""],["Automated Unit Test Improvement using Large Language Models at Meta","Nadia Alshahwan, Jubin Chheda, Anastasia Finogenova, et al.","FSE (Industry)",2024,"https://arxiv.org/abs/2402.09171",""],["CodePlan: Repository-Level Coding using LLMs and Planning","Ramakrishna Bairi, Atharv Sonwane, Aditya Kanade, et al.","FSE",2024,"https://arxiv.org/abs/2309.12499",""],["Coeditor: Leveraging Contextual Changes for Multi-round Code Auto-editing","Jiayi Wei, Greg Durrett, Isil Dillig","ICLR",2024,"https://arxiv.org/abs/2305.18584",""],["Is Self-Repair a Silver Bullet for Code Generation?","Theo X. Olausson, Jeevana Priya Inala, Chenglong Wang, et al.","ICLR",2024,"https://arxiv.org/abs/2306.09896",""],["Learning Performance-Improving Code Edits","Alexander Shypula, Aman Madaan, Yimeng Zeng, et al.","ICLR",2024,"https://arxiv.org/abs/2302.07867",""],["Lost in Translation: A Study of Bugs Introduced by Large Language Models while Translating Code","Rangeet Pan, Ali Reza Ibrahimzada, Rahul Krishna, et al.","ICSE",2024,"https://arxiv.org/abs/2308.03109",""],["Resolving Code Review Comments with Machine Learning","Alexander Frömmgen, Jacob Austin, Peter Choy, et al.","ICSE-SEIP",2024,"https://doi.org/10.1145/3639477.3639746",""],["SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering","John Yang, Carlos E. Jimenez, Alexander Wettig, et al.","NeurIPS",2024,"https://arxiv.org/abs/2405.15793",""],["SWE-bench: Can Language Models Resolve Real-World GitHub Issues?","Carlos E. Jimenez, John Yang, Alexander Wettig, et al.","ICLR",2024,"https://arxiv.org/abs/2310.06770",""],["Teaching Large Language Models to Self-Debug","Xinyun Chen, Maxwell Lin, Nathanael Schärli, Denny Zhou","ICLR",2024,"https://arxiv.org/abs/2304.05128",""],["Verified Code Transpilation with LLMs","Sahil Bhatia, Jie Qiu, Niranjan Hasabnis, et al.","NeurIPS",2024,"https://arxiv.org/abs/2406.03003",""],["Demystifying LLM-Based Software Engineering Agents (Agentless)","Chunqiu Steven Xia, Yinlin Deng, Soren Dunn, Lingming Zhang","FSE",2025,"https://arxiv.org/abs/2407.01489",""],["How is Google Using AI for Internal Code Migrations?","Stoyan Nikolov, Daniele Codecasa, Anna Sjövall, et al.","ICSE-SEIP",2025,"https://arxiv.org/abs/2501.06972",""],["Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity","Joel Becker, Nate Rush, Elizabeth Barnes, David Rein","arXiv (METR)",2025,"https://arxiv.org/abs/2507.09089",""],["OpenHands: An Open Platform for AI Software Developers as Generalist Agents","Xingyao Wang, Boxuan Li, Yufan Song, et al.","ICLR",2025,"https://arxiv.org/abs/2407.16741",""],["RefactorBench: Evaluating Stateful Reasoning in Language Agents Through Code","Dhruv Gautam, Spandan Garg, Jinu Jang, et al.","ICLR",2025,"https://arxiv.org/abs/2503.07832",""],["SWE-EVO: Benchmarking Coding Agents in Long-Horizon Software Evolution Scenarios","Tue Le, Minh V. T. Thai, Dung Nguyen Manh, et al.","arXiv",2025,"https://arxiv.org/abs/2512.18470",""],["Are \"Solved Issues\" in SWE-bench Really Solved Correctly? An Empirical Study","You Wang, Michael Pradel, Zhongxin Liu","ICSE",2026,"https://arxiv.org/abs/2503.15223",""],["Code Understanding is a Bottleneck for Coding Agents","Nishant Balepur, Kiran Tomlinson, Tobias Schnabel","arXiv",2026,"https://arxiv.org/abs/2610.10610",""],["SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?","Xiang Deng, Jeff Da, Edwin Pan, et al.","ICML",2026,"https://arxiv.org/abs/2509.16941",""]],"data": [["A Survey of Machine Learning for Big Code and Naturalness","Miltiadis Allamanis, Earl T. Barr, Premkumar Devanbu, Charles Sutton","ACM Computing Surveys",2018,"https://arxiv.org/abs/1709.06182",""],["Learning to Represent Programs with Graphs","Miltiadis Allamanis, Marc Brockschmidt, Mahmoud Khademi","ICLR",2018,"https://arxiv.org/abs/1711.00740",""],["Precision and Recall for Time Series","Nesime Tatbul, Tae Jun Lee, Stan Zdonik, et al.","NeurIPS",2018,"https://arxiv.org/abs/1803.03639","Spotlight"],["Aroma: Code Recommendation via Structural Code Search","Sifei Luan, Di Yang, Celeste Barnaby, et al.","OOPSLA",2019,"https://dl.acm.org/doi/10.1145/3360578","Distinguished Paper"],["code2seq: Generating Sequences from Structured Representations of Code","Uri Alon, Shaked Brody, Omer Levy, Eran Yahav","ICLR",2019,"https://arxiv.org/abs/1808.01400",""],["code2vec: Learning Distributed Representations of Code","Uri Alon, Meital Zilberstein, Omer Levy, Eran Yahav","POPL",2019,"https://arxiv.org/abs/1803.09473",""],["CodeBERT: A Pre-Trained Model for Programming and Natural Languages","Zhangyin Feng, Daya Guo, Duyu Tang, et al.","Findings of EMNLP",2020,"https://arxiv.org/abs/2002.08155",""],["MISIM: A Neural Code Semantics Similarity System Using the Context-Aware Semantics Structure","Fangke Ye, Shengtian Zhou, Anand Venkat, et al.","arXiv",2020,"https://arxiv.org/abs/2006.05265",""],["CodeT5: Identifier-aware Unified Pre-trained Encoder-Decoder Models for Code Understanding and Generation","Yue Wang, Weishi Wang, Shafiq Joty, Steven C. H. Hoi","EMNLP",2021,"https://arxiv.org/abs/2109.00859",""],["CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation","Shuai Lu, Daya Guo, Shuo Ren, et al.","NeurIPS Datasets and Benchmarks",2021,"https://arxiv.org/abs/2102.04664",""],["GraphCodeBERT: Pre-training Code Representations with Data Flow","Daya Guo, Shuo Ren, Shuai Lu, et al.","ICLR",2021,"https://arxiv.org/abs/2009.08366",""],["Measuring Coding Challenge Competence With APPS","Dan Hendrycks, Steven Basart, Saurav Kadavath, et al.","NeurIPS Datasets and Benchmarks",2021,"https://arxiv.org/abs/2105.09938",""],["MLIR: Scaling Compiler Infrastructure for Domain Specific Computation","Chris Lattner, Mehdi Amini, Uday Bondhugula, et al.","CGO",2021,"https://storage.googleapis.com/gweb-research2023-media/pubtools/5945.pdf",""],["ProGraML: A Graph-based Program Representation for Data Flow Analysis and Compiler Optimizations","Chris Cummins, Zacharias V. Fisches, Tal Ben-Nun, et al.","ICML",2021,"https://arxiv.org/abs/2003.10536",""],["Code Llama: Open Foundation Models for Code","Baptiste Rozière, Jonas Gehring, Fabian Gloeckle, et al.","arXiv",2023,"https://arxiv.org/abs/2308.12950",""],["InCoder: A Generative Model for Code Infilling and Synthesis","Daniel Fried, Armen Aghajanyan, Jessy Lin, et al.","ICLR",2023,"https://arxiv.org/abs/2204.05999",""],["Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation","Jiawei Liu, Chunqiu Steven Xia, Yuyao Wang, Lingming Zhang","NeurIPS",2023,"https://arxiv.org/abs/2305.01210",""],["StarCoder: May the Source Be with You!","Raymond Li, Loubna Ben Allal, Yangtian Zi, et al.","TMLR",2023,"https://arxiv.org/abs/2305.06161",""],["LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code","Naman Jain, King Han, Alex Gu, et al.","ICLR",2025,"https://arxiv.org/abs/2403.07974",""],["ConDABench: Interactive Evaluation of Language Models for Data Analysis","Avik Dutta, Priyanshu Gupta, Hosein Hasanbeig, et al.","SIGMOD Companion",2026,"https://arxiv.org/abs/2510.13835",""]]};
+{
+  let n = 0;
+  const item = (label, [t, a, v, y, u, note]) => `<li data-sr="${esc((t + " " + a + " " + v + " " + y).toLowerCase())}"><span class="sr-n">${label}</span><div>${ext(t, u)}${note ? `<span class="sr-aw">${esc(note)}</span>` : ""}<div class="sr-meta">${esc(a)} · <b>${esc(v)} ${y}</b></div></div></li>`;
+  $("sr-l-seminal").innerHTML = research.seminal.map((p, i) => item("S" + (i + 1), p)).join("");
+  for (const k of ["intention", "invention", "adaptation", "data"]) $("sr-l-" + k).innerHTML = research[k].map(p => item(String(++n), p)).join("");
+  const total = document.querySelectorAll("#v-seminal-ai-research [data-sr]").length;
+  const filter = () => {
+    const q = $("sr-q").value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll("#v-seminal-ai-research [data-sr]").forEach(el => { const ok = !q || el.dataset.sr.includes(q); el.style.display = ok ? "" : "none"; shown += ok; });
+    document.querySelectorAll("#v-seminal-ai-research .sr-sec").forEach(s => { s.style.display = !q || s.querySelector('[data-sr]:not([style*="none"])') ? "" : "none"; });
+    $("sr-none").style.display = shown ? "none" : "block";
+    if (!shown) $("sr-data").style.display = "";
+    $("sr-cnt").textContent = q ? `${shown} of ${total} papers` : `${total} papers`;
+  };
+  $("sr-q").addEventListener("input", filter);
+  filter();
+  document.querySelectorAll("#sr-jumps a").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    $(a.dataset.jump).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+  }));
+  $("sr-copy").addEventListener("click", async () => {
+    const b = $("sr-copy"), text = $("sr-bib").textContent;
+    try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($("sr-bib")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected: press Ctrl+C"; }
+    setTimeout(() => { b.textContent = "Copy BibTeX"; }, 2500);
+  });
+}
 
 /* ---------- Research guidance ---------- */
-const toc = [
-  "(Possibly) the most important skill: honest and objective introspection",
-  "There is no substitute for “hard work” (if you don't work hard, you won't be great — a strong claim)",
-  "Prioritize, study and practice communication",
-  "Qualify your claims, especially when they are opinions (aka “stop conflating your opinions as facts”)",
-  "Communicate precisely",
-  "Carelessness: taking true statements and constructing false conclusions",
-  "Avoid exaggeration and use unbiased, neutral language",
-  "A note on the word “very”",
-  "Questions: your path to enlightenment",
-  "Graceful dialogue",
-  "The three most powerful words you (probably) aren't saying enough: “I don't know”",
-  "Many will fail"
-];
-$("toc").innerHTML = toc.map(t => `<li>${esc(t)}</li>`).join("");
-const mentors = ["Ali-Reza Adl-Tabatabai","Dorothy Bell","Ras Bodik","Hans Boehm","Irina Calciu","Alvin Cheung","Dan Connors","David Dice","Pradeep Dubey","Henry Gabb","Paul Gottschlich","Moh Haghighat","Jim Held","Maurice Herlihy","Insup Lee","Tim Mattson","Abdullah Muzahid","Dave Patterson","Lori Peek","Paul Petersen","Alex Ratner","Koushik Sen","Nir Shavit","Jeremy Siek","Armando Solar-Lezama","Tatiana Shpeisman","Nesime Tatbul","Rich Uhlig","Manish Vachharajani","Youfeng Wu","Shane Zumpf"];
-$("mentors").innerHTML = mentors.map(m => `<span>${esc(m)}</span>`).join("");
+const setHH = () => document.documentElement.style.setProperty("--hh", document.querySelector("header.top").offsetHeight + "px");
+setHH(); addEventListener("resize", setHH);
+document.querySelectorAll("#ge-toc a").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  $(a.dataset.jump).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+}));
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) document.querySelectorAll("#ge-toc a").forEach(a => a.setAttribute("aria-current", String(a.dataset.jump === en.target.id))); }), {rootMargin: "-90px 0px -70% 0px"});
+  document.querySelectorAll(".ge-h").forEach(h => io.observe(h));
+}
 
 /* ---------- Router and search ---------- */
-const views = ["home", "stomp", "tech-talk", "cs329m", "cs329m-prior", "papers", "patents", "reading", "guidance"];
+const views = ["home", "stomp", "tech-talk", "cs329m", "cs329m-prior", "papers", "patents", "seminal-ai-research", "guidance"];
 const parent = {"cs329m-prior": "cs329m"};
+const alias = {"reading": "seminal-ai-research"};
 const show = () => {
-  const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  const h = alias[location.hash.slice(1)] || location.hash.slice(1);
+  const v = views.includes(h) ? h : "home";
   const nv = parent[v] || v;
   views.forEach(x => $("v-" + x).classList.toggle("on", x === v));
   document.querySelectorAll(".nav a").forEach(a => a.getAttribute("href") === "#" + nv ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
