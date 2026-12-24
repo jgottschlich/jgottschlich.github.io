@@ -314,14 +314,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A4
 .gorow{margin-top:20px}
 .crumb{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-10px 0 6px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
 .crumb:hover{color:#fff;text-decoration:underline}
-.yr{scroll-margin-top:84px}
-.yr .lede{margin-top:6px}
+.pyr{scroll-margin-top:84px}
+.pyr .lede{margin-top:6px}
 .sched.wide li{grid-template-columns:90px 150px minmax(0,1fr)}
 .lks{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 .lks a{display:inline-flex;align-items:center;min-height:36px;padding:2px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;font-weight:600;font-size:15px}
 .lks a:hover{border-color:var(--red)}
 .lks .tx{color:var(--sub);font-size:15px}
-.sched.wide li.off .tx{font-style:italic}
 .list li .lks{margin-top:8px}
 @media (max-width:820px){.sched.wide li{display:block}.sched.wide .dt{margin-left:10px}.sched.wide .t{display:block;margin-top:8px}}
 </style>
@@ -338,28 +337,28 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A4
     </div>
   </div>
 </div>
-<div class="sec yr" id="y2024">
+<div class="sec pyr" id="y2024">
   <div class="wrap">
     <h2>2024</h2>
     <p class="lede">Stanford CS 329M lectures, September – December 2024.</p>
     <ul class="sched wide" id="sched2024"></ul>
   </div>
 </div>
-<div class="sec soft yr" id="y2023">
+<div class="sec soft pyr" id="y2023">
   <div class="wrap">
     <h2>2023</h2>
     <p class="lede">Stanford CS 329M lectures, September – December 2023.</p>
     <ul class="sched wide" id="sched2023"></ul>
   </div>
 </div>
-<div class="sec yr" id="y2022">
+<div class="sec pyr" id="y2022">
   <div class="wrap">
     <h2>2022</h2>
     <p class="lede">Stanford CS 329M lectures, 2022, in three parts.</p>
     <ul class="sched wide" id="sched2022"></ul>
   </div>
 </div>
-<div class="sec soft yr" id="y-projects">
+<div class="sec soft pyr" id="y-projects">
   <div class="wrap">
     <h2>Notable projects from prior years</h2>
     <p class="lede">Exemplary CS 329M student project reports. Each targets a different subdomain of machine programming; together they cover a tiny fraction (under 1%) of the areas the field could examine.</p>
@@ -623,7 +622,7 @@ const s2022 = [
   ["Part 3", "", ["Lecture 16 (student presentations)", "Lecture 17 (student presentations)"]]
 ];
 const schedRows = rows => rows.map(([w, d, items, x]) =>
-  `<li${x === "off" ? ' class="off"' : ""}><span class="wk">${esc(w)}</span><span class="dt">${esc(d)}</span><span class="t">${lks(items)}</span></li>`).join("");
+  `<li><span class="wk">${esc(w)}</span><span class="dt">${esc(d)}</span><span class="t${x === "off" ? " off" : ""}">${lks(items)}</span></li>`).join("");
 $("sched2024").innerHTML = schedRows(s2024);
 $("sched2023").innerHTML = schedRows(s2023);
 $("sched2022").innerHTML = schedRows(s2022);
