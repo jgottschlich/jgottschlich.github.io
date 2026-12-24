@@ -84,6 +84,20 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A4
 .press{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .press a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
 .press a:hover{border-color:var(--red);color:var(--red)}
+.hl .soc{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:4px;font-size:14px;font-weight:600}
+.hl .soc a{display:inline-flex;align-items:center;min-height:28px}
+.feat{margin-top:20px;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;background:var(--card);padding:14px 18px 6px}
+.feat .fh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.feat .fh b{font-size:17px}.feat .fh span{font-size:14px;color:var(--sub)}
+.feat ul{list-style:none;margin-top:6px}
+.feat li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline;line-height:1.4}
+.feat li a{font-weight:600}.feat li span{font-size:14px;color:var(--sub);white-space:nowrap}
+.press .multi{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:44px;padding:5px 6px 5px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:600;font-size:15px}
+.press .multi a{min-height:32px;padding:0 9px;border-radius:7px;font-size:14px}
+.svc{list-style:none;margin-top:18px}
+.svc li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.svc .y{font-weight:700;color:var(--red);font-size:15px}
+.svc .chips{margin-top:0}
 .bio p{font-size:17px;max-width:40em}.bio p+p{margin-top:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chips span{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;line-height:1.3}
@@ -117,7 +131,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A4
     </div>
     <div>
       <h2>Press</h2>
-      <p class="lede">Coverage of the work in:</p>
+      <p class="lede">Articles and interviews that cover or quote him.</p>
+      <div class="feat" id="press-feat"></div>
       <div class="press" id="press"></div>
       <h2 style="margin-top:44px">Contact</h2>
       <p class="lede"><a href="mailto:goju@stanford.edu">goju@stanford.edu</a></p>
@@ -137,8 +152,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A4
 </div>
 <div class="sec">
   <div class="wrap">
-    <h2>Recent committees</h2>
-    <div class="chips" id="committees"></div>
+    <h2>Service</h2>
+    <p class="lede">Program committee member unless another role is shown.</p>
+    <ul class="svc" id="service"></ul>
   </div>
 </div>
 <div class="sec soft">
@@ -207,8 +223,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A4
 <div class="band">
   <div class="wrap" style="padding-top:56px;padding-bottom:56px">
     <h2 id="gtt-h" style="color:#fff">Goju Tech Talk</h2>
-    <p style="font-size:19px;max-width:38em;margin-top:12px">Goju Tech Talk (GTT) is a YouTube channel of honest, anti-hype analysis of technology and AI.</p>
-    <div class="links"><a href="https://youtube.com/@gojutechtalk" target="_blank" rel="noopener">Watch on YouTube</a></div>
+    <p style="font-size:19px;max-width:38em;margin-top:12px">Goju Tech Talk (GTT) is a channel of honest, anti-hype analysis of technology and AI, on YouTube, Instagram, Facebook, TikTok and Substack.</p>
+    <div class="links"><a href="https://www.youtube.com/@gojutechtalk" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/gojutechtalk/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61580709974789" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@gojutechtalk" target="_blank" rel="noopener">TikTok</a><a href="https://goju01.substack.com/" target="_blank" rel="noopener">Substack</a></div>
   </div>
 </div>
 <div class="sec">
@@ -689,32 +705,81 @@ const $ = id => document.getElementById(id);
 const ext = (label, url) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
 
 /* ---------- Home ---------- */
+const lnk = (label, url) => url.startsWith("#") ? `<a href="${esc(url)}">${esc(label)}</a>` : ext(label, url);
+const gttLinks = [
+  ["YouTube", "https://www.youtube.com/@gojutechtalk"],
+  ["Instagram", "https://www.instagram.com/gojutechtalk/"],
+  ["Facebook", "https://www.facebook.com/profile.php?id=61580709974789"],
+  ["TikTok", "https://www.tiktok.com/@gojutechtalk"],
+  ["Substack", "https://goju01.substack.com/"]
+];
 const highlights = [
-  ["YouTube", "Goju Tech Talk (GTT) channel", "https://youtube.com/@gojutechtalk"],
-  ["Keynote", "LADSIOS, co-located with VLDB '21: “Machine Programming and the Future of Software Development”", "https://www.youtube.com/watch?v=ZIoHdPhvGGs"],
-  ["Demo", "New demo of AutoPerf, a production-quality MP system", "https://drive.google.com/file/d/1Q1ajf2_VvQl8sH4hLHq0dxeVLP6dkqWN/view?usp=sharing"],
-  ["Awards", "Our team (joint with MIT and Microsoft) won two awards at SIGMOD '21", "https://www.intel.com/content/www/us/en/research/blogs/sigmod-conference-2021.html"],
-  ["Keynote", "MIT DSAIL 2021 virtual retreat: “A Glimpse Into Machine Programming @ Intel Labs”", "https://www.youtube.com/watch?v=zsUhWD-2nJA&feature=youtu.be"],
-  ["Invited talk", "UWisc 2020 MLOS Seminar Series: “Machine Programming: Challenges and Opportunities”", "https://www.youtube.com/watch?v=w13N9krI4ok"],
-  ["Keynote", "Penn PRECISE 2019 Industry Day: “Machine Programming: The Future of Autonomy”", "https://youtu.be/JMBEmUMSo8M"]
+  ["Teaching", `Adjunct lecturer at ${lnk("Stanford University", "https://explorecourses.stanford.edu/instructor/goju")}: created and teaches ${lnk("CS 329M: Machine Programming", "#cs329m")} and oversees ${lnk("STOMP", "#stomp")} research projects`],
+  ["Channel", `${lnk("Goju Tech Talk (GTT)", "#tech-talk")}: honest, anti-hype analysis of technology and AI<span class="soc">${gttLinks.map(([l, u]) => ext(l, u)).join("")}</span>`],
+  ["Invited talk", lnk("Fastcode @ IEEE HPEC 2026: special session on AI for software performance engineering", "https://fastcode.org/events/ieee-hpec/")],
+  ["Invited talk", lnk("Fastcode Seminar 2025: “A speedy tour of machine programming”", "https://fastcode.org/events/fastcode-seminar/")],
+  ["Keynote", lnk("LADSIOS, co-located with VLDB '21: “Machine Programming and the Future of Software Development”", "https://www.youtube.com/watch?v=ZIoHdPhvGGs")],
+  ["Demo", lnk("New demo of AutoPerf, a production-quality MP system", "https://drive.google.com/file/d/1Q1ajf2_VvQl8sH4hLHq0dxeVLP6dkqWN/view?usp=sharing")],
+  ["Awards", lnk("Our team (joint with MIT and Microsoft) won two awards at SIGMOD '21", "https://www.intel.com/content/www/us/en/research/blogs/sigmod-conference-2021.html")],
+  ["Keynote", lnk("MIT DSAIL 2021 virtual retreat: “A Glimpse Into Machine Programming @ Intel Labs”", "https://www.youtube.com/watch?v=zsUhWD-2nJA&feature=youtu.be")],
+  ["Invited talk", lnk("UWisc 2020 MLOS Seminar Series: “Machine Programming: Challenges and Opportunities”", "https://www.youtube.com/watch?v=w13N9krI4ok")],
+  ["Keynote", lnk("Penn PRECISE 2019 Industry Day: “Machine Programming: The Future of Autonomy”", "https://youtu.be/JMBEmUMSo8M")]
 ];
-$("highlights").innerHTML = highlights.map(([k, t, u]) =>
-  `<li><span class="k">${esc(k)}</span><span>${u ? ext(t, u) : esc(t)}</span></li>`).join("");
+$("highlights").innerHTML = highlights.map(([k, h]) =>
+  `<li><span class="k">${esc(k)}</span><div>${h}</div></li>`).join("");
 
+/* Press. Each article: [label, url, headline]. An outlet with one article shows as a single link;
+   an outlet with several shows its name followed by one link per article, labelled by month. */
+const pressFeat = ["MIT Technology Review", "Will Douglas Heaven", [
+  ["The second wave of AI coding is here", "Jan 2025", "https://www.technologyreview.com/2025/01/20/1110180/the-second-wave-of-ai-coding-is-here/"],
+  ["How AI assistants are already changing the way code gets made", "Dec 2023", "https://www.technologyreview.com/2023/12/06/1084457/ai-assistants-copilot-changing-code-software-development-github-openai/"],
+  ["A new neural network could help computers code themselves", "Jul 2020", "https://www.technologyreview.com/2020/07/29/1005768/neural-network-similarities-between-programs-help-computers-code-themselves-ai-intel/"]
+]];
+$("press-feat").innerHTML = `<div class="fh"><b>${esc(pressFeat[0])}</b><span>by ${esc(pressFeat[1])}</span></div><ul>` +
+  pressFeat[2].map(([t, d, u]) => `<li>${ext(t, u)}<span>${esc(d)}</span></li>`).join("") + `</ul>`;
 const press = [
-  ["Wall Street Journal", "https://www.wsj.com/articles/ais-role-in-debugging-software-code-is-expected-to-grow-11625563802"],
-  ["New York Times", "https://www.nytimes.com/2021/02/23/technology/ai-innovation-privacy-seniors-education.html"],
-  ["Communications of the ACM", "https://cacm.acm.org/magazines/2020/7/245690-your-wish-is-my-cmd/fulltext"],
-  ["DeepLearning.ai", "https://www.deeplearning.ai/the-batch/issue-90/"],
-  ["VentureBeat", "https://venturebeat.com/2019/12/09/intel-previews-ai-advances-in-software-testing-sequence-models-and-explainability/"],
-  ["SD Times", "https://sdtimes.com/test/computer-scientists-tackle-performance-regressions-with-new-tool/"],
-  ["Economic Times", "https://economictimes.indiatimes.com/blogs/et-citings/machine-learning-3/"],
-  ["Knowledge at Wharton", "https://knowledge.wharton.upenn.edu/article/ai-machine-learning/"]
+  ["Wall Street Journal", [["", "https://www.wsj.com/articles/ais-role-in-debugging-software-code-is-expected-to-grow-11625563802", "AI's role in debugging software code is expected to grow"]]],
+  ["New York Times", [["", "https://www.nytimes.com/2021/02/23/technology/ai-innovation-privacy-seniors-education.html"]]],
+  ["Communications of the ACM", [["", "https://cacm.acm.org/magazines/2020/7/245690-your-wish-is-my-cmd/fulltext", "Your Wish Is My CMD"]]],
+  ["VentureBeat", [
+    ["Dec 2019", "https://venturebeat.com/2019/12/09/intel-previews-ai-advances-in-software-testing-sequence-models-and-explainability/", "Intel previews AI advances in software testing, sequence models, and explainability"],
+    ["Dec 2020", "https://venturebeat.com/ai/intels-controlflag-taps-ai-to-automatically-detect-errors-in-code", "Intel's ControlFlag taps AI to automatically detect errors in code"],
+    ["Oct 2021", "https://venturebeat.com/business/intel-open-sources-ai-powered-tool-to-spots-bugs-in-code", "Intel open-sources AI-powered tool to spot bugs in code"]]],
+  ["The Register", [
+    ["Jul 2020", "https://www.theregister.com/2020/07/31/intel_wants_to_build_an/", "Intel, boffins invent an AI Clippy for code"],
+    ["Dec 2020", "https://www.theregister.com/2020/12/04/intel_labs_day/"],
+    ["Oct 2021", "https://www.theregister.com/2021/10/25/intel_controlflag/", "Intel hopes to burn newly open-sourced AI debug tech into chips"]]],
+  ["DeepLearning.AI", [["", "https://www.deeplearning.ai/the-batch/issue-90/", "The Batch, issue 90"]]],
+  ["SiliconANGLE", [["", "https://siliconangle.com/2020/07/29/intel-mit-georgia-tech-move-solid-step-closer-teaching-ai-code/"]]],
+  ["HPCwire", [["", "https://www.hpcwire.com/aiwire/2020/07/30/heterogeneous-computing-gets-a-code-similarity-tool/", "Heterogeneous computing gets a code similarity tool"]]],
+  ["SD Times", [["", "https://sdtimes.com/test/computer-scientists-tackle-performance-regressions-with-new-tool/", "Computer scientists tackle performance regressions with new tool"]]],
+  ["Economic Times", [["", "https://economictimes.indiatimes.com/blogs/et-citings/machine-learning-3/"]]],
+  ["Knowledge at Wharton", [["", "https://knowledge.wharton.upenn.edu/article/ai-machine-learning/", "Interview on machine programming"]]],
+  ["Eye on A.I. (podcast)", [["", "https://aneyeonai.libsyn.com/website/episode-32-justin-gottschlich", "Interview with Craig S. Smith"]]]
 ];
-$("press").innerHTML = press.map(([n, u]) => ext(n, u)).join("");
+const pa = (label, url, title, aria) =>
+  `<a href="${esc(url)}" target="_blank" rel="noopener"${title ? ` title="${esc(title)}"` : ""}${aria ? ` aria-label="${esc(aria)}"` : ""}>${esc(label)}</a>`;
+$("press").innerHTML = press.map(([n, arts]) => arts.length === 1
+  ? pa(n, arts[0][1], arts[0][2])
+  : `<span class="multi">${esc(n)}${arts.map(([l, u, t]) => pa(l, u, t, `${n}, ${l}`)).join("")}</span>`).join("");
 
-const committees = [["MAPS '21","SC chair"],["MAPL '20","SC chair"],["MAPL '18","General chair"],["PACT '19","SRC"],["NeurIPS '22"],["ICLR '22"],["PLDI '22"],["CGO '21"],["NeurIPS '21"],["AIDB '21"],["PACT '21"],["FSE '21"],["OOPSLA '21"],["ICML '21"],["USENIX ATC '21"],["ICLR '21"],["MLSys '21"],["NeurIPS '20"],["JPDC '20"],["aiDM '20"],["TheWebConf '20"],["MLSys '20"],["SysML '19"]];
-$("committees").innerHTML = committees.map(([v, r]) => `<span>${esc(v)}${r ? ` · <b>${esc(r)}</b>` : ""}</span>`).join("");
+/* Service, newest first. [venue, role]; no role means program committee member. */
+const service = [
+  ["2027", [["ICML"]]],
+  ["2025", [["USENIX ATC"]]],
+  ["2024", [["PLDI"]]],
+  ["2023", [["MAPS", "Steering committee co-chair"]]],
+  ["2022", [["MAPS", "Organizing committee"], ["NeurIPS"], ["ICLR"], ["PLDI"], ["CGO"]]],
+  ["2021", [["MAPS", "Steering committee chair"], ["NeurIPS"], ["ICML"], ["ICLR"], ["MLSys"], ["OOPSLA"], ["ESEC/FSE"], ["CGO"], ["PACT"], ["USENIX ATC"], ["AIDB"]]],
+  ["2020", [["MAPL", "Steering committee chair"], ["NSF Expeditions “Understanding the World Through Code”", "Advisory board"], ["NeurIPS"], ["MLSys"], ["TheWebConf"], ["aiDM"], ["JPDC"]]],
+  ["2019", [["MAPL", "Steering committee"], ["SysML"], ["PACT", "SRC"]]],
+  ["2018", [["MAPL", "General chair"]]],
+  ["2017", [["MAPL", "Program chair"]]],
+  ["2016", [["TRANSACT", "Steering committee and program committee"]]],
+  ["2015", [["TRANSACT", "General chair and program committee"]]]
+];
+$("service").innerHTML = service.map(([y, items]) =>
+  `<li><span class="y">${esc(y)}</span><div class="chips">${items.map(([v, r]) => `<span>${esc(v)}${r ? ` · <b>${esc(r)}</b>` : ""}</span>`).join("")}</div></li>`).join("");
 
 const alumni = [
   ["Irina Calciu", "PhD co-advisor, Brown", "VMware Research"],
