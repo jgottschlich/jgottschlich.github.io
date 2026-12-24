@@ -300,8 +300,70 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A4
 <div class="sec">
   <div class="wrap">
     <h2>Material from prior years</h2>
-    <p class="lede">Lectures from 2022, 2023 and 2024 (September – December), with slides and recordings.</p>
-    <p class="note"><a href="https://sites.google.com/view/gottschlich/mp-stanford-cs-329m" target="_blank" rel="noopener">Prior-year lectures and slides</a> are on the course page.</p>
+    <p class="lede">Lectures from the 2022, 2023 and 2024 offerings (September – December), and notable student projects from those years.</p>
+    <p class="gorow"><a class="go" href="#cs329m-prior">Prior years: 2022 – 2024 <span aria-hidden="true">→</span></a></p>
+  </div>
+</div>
+</section>
+
+<!-- CS 329M PRIOR YEARS -->
+<section class="view" id="v-cs329m-prior" aria-labelledby="prior-h">
+<style>
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--band);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.go:hover{background:#6F1010;color:#fff}
+.gorow{margin-top:20px}
+.crumb{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-10px 0 6px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.crumb:hover{color:#fff;text-decoration:underline}
+.yr{scroll-margin-top:84px}
+.yr .lede{margin-top:6px}
+.sched.wide li{grid-template-columns:90px 150px minmax(0,1fr)}
+.lks{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.lks a{display:inline-flex;align-items:center;min-height:36px;padding:2px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;font-weight:600;font-size:15px}
+.lks a:hover{border-color:var(--red)}
+.lks .tx{color:var(--sub);font-size:15px}
+.sched.wide li.off .tx{font-style:italic}
+.list li .lks{margin-top:8px}
+@media (max-width:820px){.sched.wide li{display:block}.sched.wide .dt{margin-left:10px}.sched.wide .t{display:block;margin-top:8px}}
+</style>
+<div class="band">
+  <div class="wrap" style="padding-top:44px;padding-bottom:52px">
+    <a class="crumb" href="#cs329m"><span aria-hidden="true">←</span> CS 329M (2026)</a>
+    <h2 id="prior-h" style="color:#fff">Stanford CS 329M: Prior Years</h2>
+    <p style="margin-top:12px;font-size:18px;max-width:42em">Lecture materials from the 2022, 2023 and 2024 offerings of CS 329M: Machine Programming, and notable student projects from those years.</p>
+    <div class="links" id="jumps">
+      <a href="#cs329m-prior" data-jump="y2024">2024</a>
+      <a href="#cs329m-prior" data-jump="y2023">2023</a>
+      <a href="#cs329m-prior" data-jump="y2022">2022</a>
+      <a href="#cs329m-prior" data-jump="y-projects">Notable projects</a>
+    </div>
+  </div>
+</div>
+<div class="sec yr" id="y2024">
+  <div class="wrap">
+    <h2>2024</h2>
+    <p class="lede">Stanford CS 329M lectures, September – December 2024.</p>
+    <ul class="sched wide" id="sched2024"></ul>
+  </div>
+</div>
+<div class="sec soft yr" id="y2023">
+  <div class="wrap">
+    <h2>2023</h2>
+    <p class="lede">Stanford CS 329M lectures, September – December 2023.</p>
+    <ul class="sched wide" id="sched2023"></ul>
+  </div>
+</div>
+<div class="sec yr" id="y2022">
+  <div class="wrap">
+    <h2>2022</h2>
+    <p class="lede">Stanford CS 329M lectures, 2022, in three parts.</p>
+    <ul class="sched wide" id="sched2022"></ul>
+  </div>
+</div>
+<div class="sec soft yr" id="y-projects">
+  <div class="wrap">
+    <h2>Notable projects from prior years</h2>
+    <p class="lede">Exemplary CS 329M student project reports. Each targets a different subdomain of machine programming; together they cover a tiny fraction (under 1%) of the areas the field could examine.</p>
+    <ul class="list plist" id="priorFull"></ul>
   </div>
 </div>
 </section>
@@ -513,13 +575,62 @@ const reads329 = [
 $("reads329").innerHTML = reads329.map(([w, t, a, u]) =>
   `<li><span class="w">${esc(w)}</span>${u ? ext(t, u) : esc(t)}<br><span style="font-size:15px;color:var(--sub)">${esc(a)}</span></li>`).join("");
 
+const drive = id => `https://drive.google.com/file/d/${id}/view?usp=sharing`;
 const prior = [
-  ["Un-reinventing the Wheel: Large Scale Open Source Code Search", "Hellman and Spector"],
-  ["Stylish Bot: a machine learning and rule-based approach to provide style feedback on students' coding assignments", "Chuen"],
-  ["Evaluating and Improving the Security of AI-Based Code Assistants", "Gu"],
-  ["Side Effect Detection through Meta-reasoning and Learning", "Li and Zhu"]
+  ["Un-reinventing the Wheel: Large Scale Open Source Code Search", "Hellman and Spector", [["Report", drive("1fTQ3uUpAukmlB460o1iwmxYdC2XRrmGS")], ["Slides", drive("19XDIeQugJ7ltTkGL9eYWtTDfLz6CStXB")]]],
+  ["Stylish Bot: a machine learning and rule-based approach to provide style feedback on students' coding assignments", "Chuen", [["Report", drive("1OyEHR-jsyzudeaPQPIE_QXK4brgWZ1m5")]]],
+  ["Evaluating and Improving the Security of AI-Based Code Assistants", "Gu", [["Report", drive("1CROoooQxLwY_WH1Q_hiKGgpLZonk2Eat")], ["Slides", drive("1DOeXszmY3cb4iz-IbdlJ9CMr_UKTHJrJ")]]],
+  ["Side Effect Detection through Meta-reasoning and Learning", "Li and Zhu", [["Report", drive("1PaBNaX9KRCl_mEC4fYfL-_kQQG0hkrfX")]]]
 ];
-$("prior").innerHTML = prior.map(([t, a]) => `<li><b style="color:var(--ink)">${esc(t)}</b><br><span style="font-size:15px;color:var(--sub)">${esc(a)}</span></li>`).join("");
+const lks = items => `<span class="lks">${items.reduce((g, x) => {
+  if (!Array.isArray(x) && g.length && !Array.isArray(g[g.length - 1])) g[g.length - 1] += " · " + x; else g.push(x);
+  return g;
+}, []).map(x => Array.isArray(x) ? ext(x[0], x[1]) : `<span class="tx">${esc(x)}</span>`).join("")}</span>`;
+$("prior").innerHTML = prior.map(([t, a, l]) => `<li><b style="color:var(--ink)">${esc(t)}</b><br><span style="font-size:15px;color:var(--sub)">${esc(a)}</span>${lks(l)}</li>`).join("");
+$("priorFull").innerHTML = prior.map(([t, a, l]) => `<li><b style="color:var(--ink)">${esc(t)}</b><br><span style="font-size:15px;color:var(--sub)">${esc(a)}</span>${lks(l)}</li>`).join("");
+
+/* ---------- CS 329M prior years ---------- */
+const s2024 = [
+  ["Week 01", "Sept. 23, 25", [["Lectures 1 & 2", drive("19z68T_3XpjHQ8b2F8F1nB_a-K0aIymhM")]]],
+  ["Week 02", "Sept. 30, Oct. 2", [["Lectures 3 & 4", drive("1J2tLyNkdxzNOsVwDl7vV29_L7-3bQOWg")]]],
+  ["Week 03", "Oct. 7, 9", [["Lectures 5 & 6", drive("1AEIVqZk1p1MZ0xCRRfVxnvWQ6LigBY8x")]]],
+  ["Week 04", "Oct. 14, 16", [["Lectures 7 & 8", drive("1VRfSOWKCoWjyuJkK0BU7FmxByoH8YHRY")]]],
+  ["Week 05", "Oct. 21, 23", ["Lecture canceled; student checkpoint presentations"], "off"],
+  ["Week 06", "Oct. 28, 30", [["Lectures 9 & 10", drive("1CzmForqvvG6lGrFLl3n5QE988ANpCa5Q")]]],
+  ["Week 07", "Nov. 4, 6", [["Lectures 11 & 12", drive("1QUAb2NIaSZ3nWNgZalKJAvfQPhQPKj3K")]]],
+  ["Week 08", "Nov. 11, 13", [["Lectures 13 & 14", drive("1Thhm5RsojL5C_CsUIqYCODhP6iXU1mCM")]]],
+  ["Week 09", "Nov. 18, 20", ["Lectures 15 & 16"]],
+  ["Week 10", "Nov. 25, 27", ["Autumn break: no classes"], "off"],
+  ["Week 11", "Dec. 2, 4", [["Invited guest lectures day", "https://sites.google.com/stanford.edu/329m"], "Student presentations"]]
+];
+const s2023 = [
+  ["Week 01", "Sept. 24 – 30", [["Lecture 1", drive("1xT9esCQYiEUxM1bWiSwstBkDc_uuj7b-")], ["Lecture 2", drive("1SfaQBqM-pACIAhlGCz7A2kCW6bVnCU_U")]]],
+  ["Week 02", "Oct. 1 – 7", [["Lecture 3", drive("1paDwgTxgxnFPZoehogw9zy5BHXBWrvtk")], ["Lecture 4", drive("1qzBpmhs6XE6UstmtYOuup31XCatx9ARi")]]],
+  ["Week 03", "Oct. 8 – 14", [["Lecture 5", drive("1hdGA_t4ym4CPFwcly7a9TCFZO-TIZQs-")], ["Lecture 6", drive("1K1e63ewutSBnatBD_Z8BWRDwRkDXtAD6")]]],
+  ["Week 04", "Oct. 15 – 21", [["Lecture 7", drive("1hSOaOn_ueevtV1gB2U6EBvSjy6s7xiD5")], ["Lecture 8", drive("1abadjMpkX498go01MunjgNiMX8Fnw1Tx")]]],
+  ["Week 05", "Oct. 22 – 28", [["Lecture 9", drive("1O39gEFbHQWtDG3j7UdMediQ2_bQf6zQg")], "Student presentations"]],
+  ["Week 06", "Oct. 29 – Nov. 4", [["Lecture 10", drive("1Z5wOMlw3_VLSKSkdSXXpZZRoErppt3_i")], ["Lecture 11", drive("1svlhxkOdkLTawqar-2-KGiqEZXcXrMF8")]]],
+  ["Week 07", "Nov. 5 – 11", ["Stanford Democracy Day: no class", ["Lecture 12", drive("1gs-V-Pg6zMzoZNqycqXGwaRxUerfgUmU")]]],
+  ["Week 08", "Nov. 12 – 18", [["Lecture 13", drive("1C2HIRzG6ELDSvl-PnehhocivImnrRVSu")], ["Lecture 14", drive("12Xsu2EjR8eGUVI2scnBYL3x1WT8klYU-")]]],
+  ["Week 09", "Nov. 19 – 25", ["Autumn break: no class"], "off"],
+  ["Week 10", "Nov. 26 – Dec. 2", [["Lecture 15", drive("191Rmhsj4DCPHYVEbF4owqjO0zLJwUsWo")], ["Lecture 16", drive("1HSBNzmOgSz8I30WpQ6mVoaZBG0Fc4Oui")]]],
+  ["Week 11", "Dec. 3 – 9", ["Lecture 17", "Student presentations"]],
+  ["Week 12", "Dec. 10 – 16", ["Finals week: take-home final exam, due midnight on Dec. 14"], "off"]
+];
+const s2022 = [
+  ["Part 1", "", [["Lecture 1", drive("149Ygs30xlnvQW0EuxoXZnMwsrF7JlGk6")], ["Lecture 2", drive("1ES5ASGRaAL4_ZPBtrAC-tnk7GxoXkNDd")], ["Lecture 3", drive("174jDiSbu87B3b0QWFzU2f2oOudwdcNUw")], ["Lecture 4", drive("198ne1uwf0fMJgKGATVvHW6PnYewiWKkz")], ["Lecture 5", drive("1MeP6NqUOyuIqn1Rr0S-u-EIaRzpaycDm")], ["Lecture 6", drive("15j1LRoc9_qD5sRtm0L4Ylrfa5yl4yGv4")], ["Lecture 7", drive("1UVAx-jkf-A2pKSYNrUWLL7eAUSKGBvjo")], ["Lecture 8", drive("1BI77dweFza_FcFcjq40PzOZdWdPUamh4")], ["Lecture 9", drive("184fkeUfHTllrZ5gxlyQI1GQ8XNLP1V0-")]]],
+  ["Part 2", "", [["Lecture 10", drive("10sfEwTQshKXRJc9SlknfqRZX5NDfXRIh")], ["Lecture 11", drive("1s7xB9TkCfCWqSPj2b0HfePEhFmAXt7LR")], ["Lecture 12", drive("1eDdsAc2nUiGg6bdCh_9XwnVyTBcYRAs9")], ["Lecture 13", drive("17zxH42X2v4ddlMW547CiabYfOXSqtwWm")], "Lecture 14 (guest lecture)", ["Lecture 15", drive("14cz8sBkgw75fiMiU9slaxxLFjY69VZcI")]]],
+  ["Part 3", "", ["Lecture 16 (student presentations)", "Lecture 17 (student presentations)"]]
+];
+const schedRows = rows => rows.map(([w, d, items, x]) =>
+  `<li${x === "off" ? ' class="off"' : ""}><span class="wk">${esc(w)}</span><span class="dt">${esc(d)}</span><span class="t">${lks(items)}</span></li>`).join("");
+$("sched2024").innerHTML = schedRows(s2024);
+$("sched2023").innerHTML = schedRows(s2023);
+$("sched2022").innerHTML = schedRows(s2022);
+document.querySelectorAll("#jumps a").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  $(a.dataset.jump).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+}));
 
 /* ---------- Papers ---------- */
 const P = (n, y, t, a, v, note, links = []) => ({n, y, t, a, v, note, links});
@@ -731,14 +842,16 @@ const mentors = ["Ali-Reza Adl-Tabatabai","Dorothy Bell","Ras Bodik","Hans Boehm
 $("mentors").innerHTML = mentors.map(m => `<span>${esc(m)}</span>`).join("");
 
 /* ---------- Router and search ---------- */
-const views = ["home", "stomp", "tech-talk", "cs329m", "papers", "patents", "reading", "guidance"];
+const views = ["home", "stomp", "tech-talk", "cs329m", "cs329m-prior", "papers", "patents", "reading", "guidance"];
+const parent = {"cs329m-prior": "cs329m"};
 const show = () => {
   const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  const nv = parent[v] || v;
   views.forEach(x => $("v-" + x).classList.toggle("on", x === v));
-  document.querySelectorAll(".nav a").forEach(a => a.getAttribute("href") === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.querySelectorAll(".nav a").forEach(a => a.getAttribute("href") === "#" + nv ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const cur = document.querySelector('.nav a[aria-current="page"]');
   if (cur) cur.scrollIntoView({block: "nearest", inline: "nearest"});
-  document.title = v === "home" ? "Justin (Goju) Gottschlich" : cur.textContent + " · Justin (Goju) Gottschlich";
+  document.title = v === "home" ? "Justin (Goju) Gottschlich" : (v === "cs329m-prior" ? "CS 329M Prior Years" : cur.textContent) + " · Justin (Goju) Gottschlich";
 };
 addEventListener("hashchange", () => { show(); scrollTo(0, 0); });
 $("paper-q").addEventListener("input", renderPapers);
