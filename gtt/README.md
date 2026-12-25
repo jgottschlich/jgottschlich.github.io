@@ -22,7 +22,7 @@ gtt/assets/              styles, script and logos
    - `secs`: the length in seconds (1:02:05 is 3725).
    - `kind`: `video`, `live` (a past live stream) or `members` (members-only).
    - Optional `"chapters": [["0:00", "Intro"], ["4:10", "The main argument"]]` adds clickable chapters.
-   - Optional `"thumb": "sd"` for an episode whose thumbnail has no HD version (older uploads and some streams).
+   - Optional `"thumb": "sd"` for an episode whose thumbnail has no HD version (some uploads and streams). Pages swap a missing HD thumbnail on their own; the flag also fixes the image shown when the page is shared.
 
 2. Build. `--check` only validates the data and writes nothing.
 

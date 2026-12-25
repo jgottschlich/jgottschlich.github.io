@@ -9,6 +9,18 @@
   setHH();
   addEventListener("resize", setHH);
 
+  // YouTube answers a missing HD thumbnail (hq720) with a small grey 4:3 placeholder and status 404,
+  // which browsers draw instead of firing "error". Swap any such image for the standard thumbnail.
+  const fixThumb = img => {
+    if (!img || img.tagName !== "IMG" || !/\/hq720\.jpg/.test(img.currentSrc || "")) return;
+    if (img.naturalWidth && img.naturalHeight / img.naturalWidth > 0.7) {
+      img.removeAttribute("srcset");
+      img.src = img.currentSrc.replace(/\/hq720\.jpg.*$/, "/hqdefault.jpg");
+    }
+  };
+  document.addEventListener("load", e => fixThumb(e.target), true);
+  for (const img of document.images) if (img.complete) fixThumb(img);
+
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const AP = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
   const KIND = {v: "video", l: "live", m: "members"};
