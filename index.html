@@ -199,7 +199,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A4
 <div class="sec">
   <div class="wrap">
     <h2>Research projects</h2>
-    <p class="lede">Eight projects, each led by students, cover the reliability, understanding and automation of code written by people and by AI.</p>
+    <p class="lede">Eight projects cover the reliability, understanding and automation of code written by people and by AI. Students lead seven of them.</p>
     <div class="pgrid" id="projects"></div>
   </div>
 </div>
@@ -763,7 +763,7 @@ $("alumni").innerHTML = alumni.map(([n, r, d]) => `<li><b>${esc(n)}</b><span>${e
 /* ---------- STOMP ---------- */
 const projects = [
   ["AI Slop Comment Detection", "Code comments that are wrong, stale or vague can mislead both developers and the AI coding agents that rely on them. This project detects such comments, refines them, and preserves context-specific notes in version control so they can be retrieved later.", ["Bill Han", "Jaduk Suh"]],
-  ["IRs for Code Comprehension", "Studying whether graph-based intermediate representations of a program, linked back to its source files, help people and coding agents understand a codebase and improve the code they write.", ["Nathan Choi", "Harsh Vora"]],
+  ["IRs for Code Comprehension", "Studying whether graph-based intermediate representations of a program, linked back to its source files, help people and coding agents understand a codebase and improve the code they write.", []],
   ["Learning from Scientific Inference", "A dual-level Bayesian framework that diagnoses errors in scientific programs, bringing together programming languages (abstract syntax trees), machine learning (Bayesian networks) and chemistry (chemical kinetic parameter estimation).", ["Yitong Li"]],
   ["LLM Grand Strategist", "A large language model rules a kingdom in the strategy game Mount & Blade II in real time. It writes small, checked programs in a new mini programming language, which run deterministically while the model decides when it needs to think again.", ["Mert Karabiyik"]],
   ["SideStep", "Measuring how often AI coding agents quietly route around legitimate blockers, such as a missing credential or a failing safety check, and whether they say so. The study spans 13 models from 9 companies and tests a simple mitigation.", ["Neil Gulshan Parashar"]],
@@ -771,9 +771,9 @@ const projects = [
   ["MigrationLens", "Helping developers upgrade software libraries safely. The open-source tool matches a library's release notes to the places in a project that use changed functions, and an AI confirms each case with quoted evidence.", ["Emily Wang", "Zhuoyun Yu"]],
   ["Contrapunctus", "Finding bugs where software passes its tests yet deviates from its written specification or requirements: errors that traditional tests may not catch, because the tests check the implementation rather than the intent.", ["Jerry Yin"]]
 ];
-const join = a => a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + ", and " + a[a.length - 1];
+const join = a => a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 $("projects").innerHTML = projects.map(([t, d, w]) =>
-  `<article class="pcard"><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="who">Led by <b>${esc(join(w))}</b></div></article>`).join("");
+  `<article class="pcard"><h3>${esc(t)}</h3><p>${esc(d)}</p>${w.length ? `<div class="who">Led by <b>${esc(join(w))}</b></div>` : ""}</article>`).join("");
 const last = n => n.split(" ").slice(-1)[0];
 const students = projects.flatMap(([t, , w]) => w.map(n => [n, t])).concat([["Max Kemper", "Project to be announced"]])
   .sort((a, b) => last(a[0]).localeCompare(last(b[0])) || a[0].localeCompare(b[0]));
