@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Case for Content Ratings on AI: from a Sesame Street SLM to a John Wick SLM · Goju Tech Talk</title>
+<meta name="description" content="Social media has age limits and movies have ratings; Goju&#x27;s argument that AI should have an equivalent, from a Sesame Street SLM to a John Wick one.">
+<link rel="canonical" href="https://goju.dev/gtt/v/6xYk-7Dp7Vw/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="Goju Tech Talk · goju.dev">
+<meta property="og:title" content="A Case for Content Ratings on AI: from a Sesame Street SLM to a John Wick SLM · Goju Tech Talk">
+<meta property="og:description" content="Social media has age limits and movies have ratings; Goju&#x27;s argument that AI should have an equivalent, from a Sesame Street SLM to a John Wick one.">
+<meta property="og:url" content="https://goju.dev/gtt/v/6xYk-7Dp7Vw/">
+<meta property="og:image" content="https://i.ytimg.com/vi/6xYk-7Dp7Vw/hqdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/gtt/assets/gtt-icon-64.png">
+<link rel="apple-touch-icon" href="/gtt/assets/gtt-touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://i.ytimg.com">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#161514);--soft:light-dark(#F4F4F2,#201F1D);--ink:light-dark(#2E2D29,#ECEAE4);--sub:light-dark(#53565A,#B9B6AE);--line:light-dark(#DAD7CB,#3A3834);--red:light-dark(#8C1515,#F07070);--band:#8C1515;--card:light-dark(#FFFFFF,#1C1B19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.12;margin:0;font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:22px}
+p{margin:0}ul,ol{margin:0;padding:0}
+a{color:var(--red);text-underline-offset:3px}a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A43B;outline-offset:2px;border-radius:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.logo path[fill="#2E2D29"]{fill:var(--ink)}.logo path[fill="#8C1515"]{fill:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:20px;white-space:nowrap}
+.brand span{width:30px;height:30px;border-radius:7px;background:var(--band);display:grid;place-items:center;flex:none}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav a{flex:none;padding:10px 11px;border-radius:8px;text-decoration:none;color:var(--sub);font-weight:600;font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+.nav a[aria-current=page]{color:var(--red);background:var(--soft)}
+@media (max-width:1120px){.top .wrap{flex-wrap:wrap;gap:0;padding-top:8px}.nav{margin-left:-11px;width:calc(100% + 22px)}}
+.view{display:none}.view.on{display:block}
+.band{background:var(--band);color:#fff}
+.band p{color:#FBEDED}
+.band a{color:#fff}
+.sec{padding:56px 0}.sec+.sec{border-top:1px solid var(--line)}
+.soft{background:var(--soft)}
+.lede{font-size:18px;color:var(--sub);max-width:42em;margin-top:10px}
+.note{font-size:15px;color:var(--sub);border-left:3px solid var(--line);padding:4px 0 4px 12px;margin-top:16px;max-width:46em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.list{list-style:none;margin-top:18px;display:grid;gap:10px}
+.list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.list b{color:var(--red)}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}.sec{padding:44px 0}}
+.foot{background:#2E2D29;color:#E9E7E1}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;padding-top:26px;padding-bottom:26px;font-size:15px}
+.foot a{color:#fff}
+</style>
+<link rel="stylesheet" href="/gtt/assets/gtt.css?v=8676ab5d5a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "A Case for Content Ratings on AI: from a Sesame Street SLM to a John Wick SLM", "description": "Social media has age limits and movies have ratings; Goju's argument that AI should have an equivalent, from a Sesame Street SLM to a John Wick one.", "thumbnailUrl": ["https://i.ytimg.com/vi/6xYk-7Dp7Vw/hqdefault.jpg"], "uploadDate": "2026-07-04", "duration": "PT11M21S", "url": "https://goju.dev/gtt/v/6xYk-7Dp7Vw/", "embedUrl": "https://www.youtube.com/embed/6xYk-7Dp7Vw", "author": {"@type": "Person", "name": "Justin (Goju) Gottschlich", "url": "https://goju.dev/"}, "isAccessibleForFree": true}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span><svg width="20" height="20" viewBox="40 40 432 432" aria-hidden="true"><path fill="#fff" d="M 374.48 188.63 L 377.41 195.47 L 380.02 202.47 L 382.31 209.61 L 384.27 216.87 L 385.89 224.23 L 387.18 231.67 L 388.12 239.18 L 388.72 246.73 L 388.97 254.30 L 388.87 261.88 L 388.43 269.44 L 387.64 276.97 L 386.51 284.45 L 385.04 291.85 L 383.23 299.15 L 381.09 306.35 L 378.62 313.41 L 375.83 320.32 L 372.74 327.07 L 369.33 333.62 L 365.63 339.98 L 361.64 346.12 L 357.38 352.02 L 352.86 357.67 L 348.08 363.06 L 343.06 368.17 L 337.81 372.98 L 332.35 377.49 L 326.69 381.68 L 320.85 385.55 L 314.84 389.07 L 308.67 392.25 L 302.37 395.08 L 295.94 397.54 L 289.41 399.63 L 282.80 401.34 L 276.11 402.68 L 269.37 403.64 L 262.60 404.21 L 255.81 404.39 L 249.02 404.18 L 242.24 403.59 L 235.51 402.62 L 228.83 401.26 L 222.21 399.52 L 215.69 397.41 L 209.27 394.92 L 202.98 392.08 L 196.82 388.88 L 190.81 385.34 L 184.98 381.45 L 179.33 377.24 L 173.88 372.71 L 168.65 367.88 L 163.64 362.76 L 158.88 357.36 L 154.37 351.69 L 150.12 345.78 L 146.15 339.62 L 142.47 333.26 L 139.08 326.69 L 136.00 319.93 L 133.23 313.01 L 130.78 305.94 L 128.66 298.74 L 126.87 291.43 L 125.42 284.02 L 124.30 276.54 L 123.54 269.01 L 123.11 261.45 L 123.04 253.87 L 123.31 246.29 L 123.93 238.75 L 124.89 231.24 L 126.19 223.80 L 127.83 216.45 L 129.81 209.20 L 132.12 202.07 L 134.75 195.08 L 137.69 188.25 L 140.95 181.60 L 144.50 175.14 L 148.35 168.89 L 152.48 162.87 L 156.87 157.09 L 161.53 151.57 L 166.43 146.32 L 171.57 141.36 L 176.92 136.70 L 182.48 132.35 L 188.24 128.32 L 194.17 124.63 L 200.26 121.28 L 206.50 118.28 L 212.87 115.64 L 219.35 113.36 L 240.71 176.00 L 238.00 177.28 L 235.35 178.76 L 232.75 180.44 L 230.20 182.32 L 227.73 184.39 L 225.33 186.65 L 223.01 189.09 L 220.77 191.71 L 218.63 194.49 L 216.58 197.43 L 214.64 200.53 L 212.81 203.77 L 211.09 207.15 L 209.48 210.65 L 208.00 214.27 L 206.64 218.00 L 205.41 221.83 L 204.31 225.75 L 203.35 229.75 L 202.53 233.82 L 201.84 237.94 L 201.30 242.12 L 200.90 246.32 L 200.64 250.56 L 200.53 254.80 L 200.56 259.06 L 200.73 263.30 L 201.05 267.52 L 201.52 271.72 L 202.12 275.87 L 202.87 279.97 L 203.76 284.01 L 204.78 287.97 L 205.93 291.85 L 207.22 295.64 L 208.63 299.33 L 210.17 302.90 L 211.83 306.35 L 213.60 309.67 L 215.48 312.84 L 217.47 315.87 L 219.56 318.75 L 221.74 321.46 L 224.01 324.00 L 226.37 326.36 L 228.80 328.54 L 231.31 330.52 L 233.88 332.32 L 236.50 333.91 L 239.18 335.30 L 241.90 336.49 L 244.66 337.46 L 247.45 338.23 L 250.26 338.77 L 253.09 339.11 L 255.92 339.22 L 258.75 339.12 L 261.58 338.80 L 264.39 338.26 L 267.18 337.51 L 269.94 336.55 L 272.66 335.38 L 275.34 334.00 L 277.97 332.41 L 280.55 330.63 L 283.06 328.65 L 285.49 326.49 L 287.86 324.14 L 290.13 321.61 L 292.32 318.91 L 294.42 316.04 L 296.41 313.02 L 298.30 309.85 L 300.08 306.54 L 301.74 303.10 L 303.28 299.53 L 304.70 295.86 L 306.00 292.07 L 307.16 288.20 L 308.19 284.24 L 309.08 280.20 L 309.84 276.10 L 310.45 271.95 L 310.92 267.76 L 311.25 263.54 L 311.44 259.30 L 311.48 255.05 L 311.37 250.80 L 311.12 246.56 L 310.73 242.35 L 310.19 238.18 L 309.52 234.05 L 308.70 229.98 L 307.74 225.98 L 306.66 222.05 L 305.43 218.22 Z M 219.35 113.36 L 333.33 156.64 L 247.33 195.42 Z"/></svg></span>Justin (Goju) Gottschlich</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/#stomp">STOMP Research</a>
+      <a href="/gtt/" aria-current="page">Goju Tech Talk</a>
+      <a href="/#cs329m" title="MP @ Stanford (CS 329M)">CS 329M</a>
+      <a href="/#papers">Papers</a>
+      <a href="/#patents">Patents</a>
+      <a href="/#seminal-ai-research">Seminal AI Research</a>
+      <a href="/#guidance">Research Guidance</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="gbar"><div class="wrap gbar-in"><a class="gbar-brand" href="/gtt/"><img src="/gtt/assets/gtt-mark.webp" width="36" height="36" alt="">Goju Tech Talk</a><nav class="gcrumbs" aria-label="Breadcrumb"><a href="/gtt/2026/">2026</a><span aria-hidden="true">›</span><a href="/gtt/2026/#m-07">July</a></nav><form class="gbar-q" action="/gtt/" role="search"><label class="gq gq-sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input type="search" name="q" placeholder="Search all episodes" aria-label="Search all episodes" autocomplete="off"></label></form></div></div><article class="sec epi"><div class="wrap epi-in"><div class="epi-main"><div class="player" data-id="6xYk-7Dp7Vw" data-title="A Case for Content Ratings on AI: from a Sesame Street SLM to a John Wick SLM"><button type="button" class="play" aria-label="Play: A Case for Content Ratings on AI: from a Sesame Street SLM to a John Wick SLM"><img src="https://i.ytimg.com/vi/6xYk-7Dp7Vw/hqdefault.jpg" srcset="https://i.ytimg.com/vi/6xYk-7Dp7Vw/mqdefault.jpg 320w, https://i.ytimg.com/vi/6xYk-7Dp7Vw/hqdefault.jpg 480w" sizes="(max-width: 980px) 94vw, 760px" width="480" height="270" alt="" fetchpriority="high" decoding="async"><span class="play-ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path fill="#fff" d="M8 5.5v13l10.5-6.5z"/></svg></span></button></div><h1 class="epi-t">A Case for Content Ratings on AI: from a Sesame Street SLM to a John Wick SLM</h1><p class="epi-m"><time datetime="2026-07-04">July 4, 2026</time><span aria-hidden="true">·</span><span>11:21</span></p><div class="epi-act"><a class="gbtn gbtn-p" href="https://www.youtube.com/watch?v=6xYk-7Dp7Vw" target="_blank" rel="noopener">Watch on YouTube ↗</a><button type="button" class="gbtn" id="share" data-url="https://goju.dev/gtt/v/6xYk-7Dp7Vw/">Share</button></div><p class="epi-s">Social media has age limits and movies have ratings; Goju&#x27;s argument that AI should have an equivalent, from a Sesame Street SLM to a John Wick one.</p><nav class="epi-nav" aria-label="Older and newer episodes"><a class="older" href="/gtt/v/xNN5PupAi10/" data-key="ArrowLeft"><img src="https://i.ytimg.com/vi/xNN5PupAi10/mqdefault.jpg" width="320" height="180" alt="" loading="lazy" decoding="async"><span><span class="dir">← Older</span><b>Open Models Don&#x27;t Have to Run on Clouds</b><span class="when">July 4, 2026</span></span></a><a class="newer" href="/gtt/v/wreeek5woyE/" data-key="ArrowRight"><img src="https://i.ytimg.com/vi/wreeek5woyE/mqdefault.jpg" width="320" height="180" alt="" loading="lazy" decoding="async"><span><span class="dir">Newer →</span><b>College Dropout to Stanford Lecturer: One Small Footstep at a Time</b><span class="when">July 6, 2026</span></span></a></nav></div><aside class="epi-side"><h2>More from July 2026</h2><ul class="mini"><li><a href="/gtt/v/xG4ToBhaFQs/"><img src="https://i.ytimg.com/vi/xG4ToBhaFQs/mqdefault.jpg" width="320" height="180" alt="" loading="lazy" decoding="async"><span><b>Careers versus Jobs</b><span>July 31, 2026 · 42:58</span></span></a></li><li><a href="/gtt/v/UKm-YIx4xR8/"><img src="https://i.ytimg.com/vi/UKm-YIx4xR8/mqdefault.jpg" width="320" height="180" alt="" loading="lazy" decoding="async"><span><b>Why Yann LeCun Is the AI Scientist I Actually Trust</b><span>July 29, 2026 · 8:24</span></span></a></li><li><a href="/gtt/v/zUVWZICpN-I/"><img src="https://i.ytimg.com/vi/zUVWZICpN-I/mqdefault.jpg" width="320" height="180" alt="" loading="lazy" decoding="async"><span><b>If OpenAI Did a CEO Swap ...</b><span>July 29, 2026 · 7:33</span></span></a></li><li><a href="/gtt/v/4Bv7tuPCZUM/"><img src="https://i.ytimg.com/vi/4Bv7tuPCZUM/mqdefault.jpg" width="320" height="180" alt="" loading="lazy" decoding="async"><span><b>The Case That OpenAI&#x27;s Hugging Face Hack Was a Staged Marketing Demo</b><span>July 29, 2026 · 1:04:43</span></span></a></li><li><a href="/gtt/v/z0aSq4Ji-WU/"><img src="https://i.ytimg.com/vi/z0aSq4Ji-WU/mqdefault.jpg" width="320" height="180" alt="" loading="lazy" decoding="async"><span><b>Why You Can&#x27;t Trust an LLM: The Case for Deterministic, Logic-Gated AI</b><span>July 27, 2026 · 8:04</span></span></a></li><li><a href="/gtt/v/k7Z1A0L2GNY/"><img src="https://i.ytimg.com/vi/k7Z1A0L2GNY/mqdefault.jpg" width="320" height="180" alt="" loading="lazy" decoding="async"><span><b>The OpenAI Hugging Face Hack -- Real or More Marketing Hype?</b><span>July 26, 2026 · 2:46:34</span></span></a></li></ul><p><a class="more-link" href="/gtt/2026/#m-07">All 30 episodes from July →</a></p></aside></div></article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div><b style="color:#fff">Justin (Goju) Gottschlich</b> · Machine programming · Stanford University</div>
+    <div><a href="/#stomp">STOMP Research</a> · <a href="/gtt/">Goju Tech Talk</a> · <a href="https://scholar.google.com/citations?user=c4_q44AAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></div>
+  </div>
+</footer>
+<script src="/gtt/assets/gtt.js?v=469c339a04" defer></script>
+</body>
+</html>

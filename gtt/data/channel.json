@@ -1,0 +1,43 @@
+{
+  "name": "Goju Tech Talk",
+  "short": "GTT",
+  "youtube": "https://www.youtube.com/@gojutechtalk",
+  "description": [
+    "Goju Tech Talk (GTT) is a channel of honest, anti-hype analysis of technology and AI, where deep critical thinking comes first. It's hosted by Prof. Goju (Justin) Gottschlich, an adjunct lecturer at Stanford University who has spent decades in engineering and AI research, including founding Machine Programming Research at Intel Labs.",
+    "Episodes cover AI and machine learning, from LLMs and small language models to deterministic AI and what actually works versus what's hype; software engineering, from code quality and production systems to data-oriented design and why vibe coding isn't engineering; the mindset and intellectual honesty behind great engineers; and the companies shaping the industry.",
+    "GTT is built for people who want substance over hype: no fear-mongering and no manufactured drama, just grounded analysis, plus long live streams where the community digs in together."
+  ],
+  "schedule": "New videos weekly, and Deep Dives stream live on Saturdays at noon Pacific.",
+  "meta": "Every Goju Tech Talk episode since February 2025: honest, anti-hype analysis of technology and AI, searchable, by year and episode by episode.",
+  "platforms": [
+    {
+      "name": "YouTube",
+      "handle": "@gojutechtalk",
+      "url": "https://www.youtube.com/@gojutechtalk"
+    },
+    {
+      "name": "Instagram",
+      "handle": "@gojutechtalk",
+      "url": "https://www.instagram.com/gojutechtalk/"
+    },
+    {
+      "name": "Facebook",
+      "handle": "Goju Tech Talk",
+      "url": "https://www.facebook.com/profile.php?id=61580709974789"
+    },
+    {
+      "name": "TikTok",
+      "handle": "@gojutechtalk",
+      "url": "https://www.tiktok.com/@gojutechtalk"
+    },
+    {
+      "name": "X",
+      "handle": "@j_gottschlich",
+      "url": "https://x.com/j_gottschlich"
+    }
+  ],
+  "redirects": {
+    "/goju-tech-talk": "/gtt/",
+    "/goju-tech-talk/relevance-in-the-ai-era": "/gtt/v/ZzU36fLCQ74/"
+  }
+}
