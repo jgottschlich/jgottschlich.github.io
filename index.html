@@ -771,13 +771,16 @@ const projects = [
   ["MigrationLens", "Helping developers upgrade software libraries safely. The open-source tool matches a library's release notes to the places in a project that use changed functions, and an AI confirms each case with quoted evidence.", ["Emily Wang", "Zhuoyun Yu"]],
   ["Contrapunctus", "Finding bugs where software passes its tests yet deviates from its written specification or requirements: errors that traditional tests may not catch, because the tests check the implementation rather than the intent.", ["Jerry Yin"]]
 ];
+// students' own pages, linked from their names on this page
+const homepages = {"Andrew Zhang": "https://web.stanford.edu/~anzh/"};
+const person = n => homepages[n] ? ext(n, homepages[n]) : esc(n);
 const join = a => a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 $("projects").innerHTML = projects.map(([t, d, w, lead]) =>
-  `<article class="pcard"><h3>${esc(t)}</h3><p>${esc(d)}</p>${lead || w.length ? `<div class="who">Led by <b>${esc(lead || join(w))}</b></div>` : ""}</article>`).join("");
+  `<article class="pcard"><h3>${esc(t)}</h3><p>${esc(d)}</p>${lead || w.length ? `<div class="who">Led by <b>${lead ? esc(lead) : join(w.map(person))}</b></div>` : ""}</article>`).join("");
 const last = n => n.split(" ").slice(-1)[0];
 const students = projects.flatMap(([t, , w]) => w.map(n => [n, t])).concat([["Max Kemper", "Project to be announced"]])
   .sort((a, b) => last(a[0]).localeCompare(last(b[0])) || a[0].localeCompare(b[0]));
-$("roster").innerHTML = students.map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join("");
+$("roster").innerHTML = students.map(([n, t]) => `<li><b>${person(n)}</b><span>${esc(t)}</span></li>`).join("");
 
 /* ---------- CS 329M ---------- */
 const sched = [
