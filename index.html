@@ -178,6 +178,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A4
 .sband p+p{margin-top:12px}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
 .pcard{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--band);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.pcard-me{flex-direction:row;align-items:center;gap:20px}
+.pc-photo{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 30%;background:#A33030}
+.pc-txt{display:flex;flex-direction:column;gap:8px;min-width:0}
+@media (max-width:520px){.pcard-me{gap:16px}.pc-photo{width:72px;height:72px}}
 .pcard p{font-size:16px;line-height:1.55}
 .pcard .who{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--sub)}
 .pcard .who b{color:var(--ink);font-weight:600}
@@ -207,7 +211,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E9A4
   <div class="wrap">
     <h2>People</h2>
     <div class="cols" style="margin-top:24px;gap:24px">
-      <div class="pcard" style="border-top-width:1px"><span style="font-size:15px;font-weight:600;color:var(--red)">Research Director</span><h3>Prof. Goju (Justin) Gottschlich</h3><p>Leads STOMP Research and teaches CS 329M: Machine Programming.</p></div>
+      <div class="pcard pcard-me" style="border-top-width:1px"><img class="pc-photo" src="photo.jpg" alt="Prof. Goju (Justin) Gottschlich" width="96" height="96" onerror="this.remove()"><div class="pc-txt"><span style="font-size:15px;font-weight:600;color:var(--red)">Research Director</span><h3>Prof. Goju (Justin) Gottschlich</h3><p>Leads STOMP Research and teaches CS 329M: Machine Programming.</p></div></div>
       <div class="pcard" style="border-top-width:1px"><span style="font-size:15px;font-weight:600;color:var(--red)">Assistant Researcher</span><h3>Anni Zimina</h3><p>Supports every project team as needed and works directly with the Research Director across the group.</p></div>
     </div>
     <h3 style="margin-top:36px">Student researchers</h3>
