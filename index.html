@@ -778,7 +778,7 @@ const join = a => a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + "
 $("projects").innerHTML = projects.map(([t, d, w, lead]) =>
   `<article class="pcard"><h3>${esc(t)}</h3><p>${esc(d)}</p>${lead || w.length ? `<div class="who">Led by <b>${lead ? esc(lead) : join(w.map(person))}</b></div>` : ""}</article>`).join("");
 const last = n => n.split(" ").slice(-1)[0];
-const students = projects.flatMap(([t, , w]) => w.map(n => [n, t])).concat([["Max Kemper", "Project to be announced"]])
+const students = projects.flatMap(([t, , w]) => w.map(n => [n, t])).concat([["Max Kemper", "Project to be announced"], ["Urja Kohli", "Project to be announced"]])
   .sort((a, b) => last(a[0]).localeCompare(last(b[0])) || a[0].localeCompare(b[0]));
 $("roster").innerHTML = students.map(([n, t]) => `<li><b>${person(n)}</b><span>${esc(t)}</span></li>`).join("");
 
