@@ -709,23 +709,23 @@ $("press-feat").innerHTML = `<div class="fh"><b>${esc(pressFeat[0])}</b><span>by
   pressFeat[2].map(([t, d, u]) => `<li>${ext(t, u)}<span>${esc(d)}</span></li>`).join("") + `</ul>`;
 const press = [
   ["Wall Street Journal", [["", "https://www.wsj.com/articles/ais-role-in-debugging-software-code-is-expected-to-grow-11625563802", "AI's role in debugging software code is expected to grow"]]],
-  ["New York Times", [["", "https://www.nytimes.com/2021/02/23/technology/ai-innovation-privacy-seniors-education.html"]]],
-  ["Communications of the ACM", [["", "https://cacm.acm.org/magazines/2020/7/245690-your-wish-is-my-cmd/fulltext", "Your Wish Is My CMD"]]],
-  ["VentureBeat", [
-    ["Dec 2019", "https://venturebeat.com/2019/12/09/intel-previews-ai-advances-in-software-testing-sequence-models-and-explainability/", "Intel previews AI advances in software testing, sequence models, and explainability"],
-    ["Dec 2020", "https://venturebeat.com/ai/intels-controlflag-taps-ai-to-automatically-detect-errors-in-code", "Intel's ControlFlag taps AI to automatically detect errors in code"],
-    ["Oct 2021", "https://venturebeat.com/business/intel-open-sources-ai-powered-tool-to-spots-bugs-in-code", "Intel open-sources AI-powered tool to spot bugs in code"]]],
+  ["Knowledge at Wharton", [["", "https://knowledge.wharton.upenn.edu/article/ai-machine-learning/", "Interview on machine programming"]]],
+  ["DeepLearning.AI", [["", "https://www.deeplearning.ai/the-batch/issue-90/", "The Batch, issue 90"]]],
+  ["Economic Times", [["", "https://economictimes.indiatimes.com/blogs/et-citings/machine-learning-3/"]]],
+  ["HPCwire", [["", "https://www.hpcwire.com/aiwire/2020/07/30/heterogeneous-computing-gets-a-code-similarity-tool/", "Heterogeneous computing gets a code similarity tool"]]],
+  ["Eye on A.I. (podcast)", [["", "https://aneyeonai.libsyn.com/website/episode-32-justin-gottschlich", "Interview with Craig S. Smith"]]],
+  ["SD Times", [["", "https://sdtimes.com/test/computer-scientists-tackle-performance-regressions-with-new-tool/", "Computer scientists tackle performance regressions with new tool"]]],
+  ["SiliconANGLE", [["", "https://siliconangle.com/2020/07/29/intel-mit-georgia-tech-move-solid-step-closer-teaching-ai-code/"]]],
   ["The Register", [
     ["Jul 2020", "https://www.theregister.com/2020/07/31/intel_wants_to_build_an/", "Intel, boffins invent an AI Clippy for code"],
     ["Dec 2020", "https://www.theregister.com/2020/12/04/intel_labs_day/"],
     ["Oct 2021", "https://www.theregister.com/2021/10/25/intel_controlflag/", "Intel hopes to burn newly open-sourced AI debug tech into chips"]]],
-  ["DeepLearning.AI", [["", "https://www.deeplearning.ai/the-batch/issue-90/", "The Batch, issue 90"]]],
-  ["SiliconANGLE", [["", "https://siliconangle.com/2020/07/29/intel-mit-georgia-tech-move-solid-step-closer-teaching-ai-code/"]]],
-  ["HPCwire", [["", "https://www.hpcwire.com/aiwire/2020/07/30/heterogeneous-computing-gets-a-code-similarity-tool/", "Heterogeneous computing gets a code similarity tool"]]],
-  ["SD Times", [["", "https://sdtimes.com/test/computer-scientists-tackle-performance-regressions-with-new-tool/", "Computer scientists tackle performance regressions with new tool"]]],
-  ["Economic Times", [["", "https://economictimes.indiatimes.com/blogs/et-citings/machine-learning-3/"]]],
-  ["Knowledge at Wharton", [["", "https://knowledge.wharton.upenn.edu/article/ai-machine-learning/", "Interview on machine programming"]]],
-  ["Eye on A.I. (podcast)", [["", "https://aneyeonai.libsyn.com/website/episode-32-justin-gottschlich", "Interview with Craig S. Smith"]]]
+  ["VentureBeat", [
+    ["Dec 2019", "https://venturebeat.com/2019/12/09/intel-previews-ai-advances-in-software-testing-sequence-models-and-explainability/", "Intel previews AI advances in software testing, sequence models, and explainability"],
+    ["Dec 2020", "https://venturebeat.com/ai/intels-controlflag-taps-ai-to-automatically-detect-errors-in-code", "Intel's ControlFlag taps AI to automatically detect errors in code"],
+    ["Oct 2021", "https://venturebeat.com/business/intel-open-sources-ai-powered-tool-to-spots-bugs-in-code", "Intel open-sources AI-powered tool to spot bugs in code"]]],
+  ["Communications of the ACM", [["", "https://cacm.acm.org/magazines/2020/7/245690-your-wish-is-my-cmd/fulltext", "Your Wish Is My CMD"]]],
+  ["New York Times", [["", "https://www.nytimes.com/2021/02/23/technology/ai-innovation-privacy-seniors-education.html"]]]
 ];
 const pa = (label, url, title, aria) =>
   `<a href="${esc(url)}" target="_blank" rel="noopener"${title ? ` title="${esc(title)}"` : ""}${aria ? ` aria-label="${esc(aria)}"` : ""}>${esc(label)}</a>`;
